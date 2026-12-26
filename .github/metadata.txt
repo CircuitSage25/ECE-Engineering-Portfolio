@@ -1,0 +1,2 @@
+Ten-phase ECE roadmap and engineering evidence index for Lawish Bhatia, IIIT Una
+ece vlsi rtl-design embedded-systems verification dsp fpga

@@ -1,0 +1,56 @@
+# Project tracker
+
+Local verification covers the tests in each README. Synthesis denotes generic logic only. A dash indicates no published URL or no applicable RTL flow. Difficulty is an estimate.
+
+| # | Phase | Repository | Domain | Level | Tools | Implementation | Verification | Synthesis | Docs | GitHub URL | Publication | Next improvement |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | Verilog-Digital-Logic-Library | Logic | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Parameterize routing widths |
+| 2 | 1 | Verilog-Arithmetic-Circuits | Datapaths | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Compare mapped carry delays |
+| 3 | 1 | Verilog-Sequential-Circuits | Storage | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Verify more register widths |
+| 4 | 1 | HDLBits-Verilog-Solutions | HDL practice | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Extend exercise set |
+| 5 | 1 | FSM-Design-Collection | Controllers | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Prove liveness formally |
+| 6 | 2 | ALU32-RTL-Design | Datapaths | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check signed overflow |
+| 7 | 2 | UART-Controller-RTL | Serial RTL | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Sweep baud mismatch |
+| 8 | 2 | SPI-I2C-Protocol-Controllers | Serial RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Exercise clock stretching |
+| 9 | 2 | Asynchronous-FIFO-Design | CDC | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Prove pointer safety |
+| 10 | 2 | AXI4-Lite-Controller | Bus RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Stall channels independently |
+| 11 | 3 | SystemVerilog-Fundamentals | SV types | Beginner | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Test packed layouts and modports |
+| 12 | 3 | SystemVerilog-OOP-Lab | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare polymorphic transactions |
+| 13 | 3 | SystemVerilog-Assertions | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Inject assertion failures |
+| 14 | 3 | Constrained-Random-Verification | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check seed reproducibility |
+| 15 | 3 | Functional-Coverage-Lab | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure cross coverage |
+| 16 | 4 | Dual-Port-RAM-Verification | Memory | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Specify same-address collisions |
+| 17 | 4 | UVM-Verification-Lab | UVM | Advanced | Verilator, UVM or compatible simulator | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Validate UVM runtime before scoreboard |
+| 18 | 4 | AXI4-Lite-Protocol-Verification | AXI | Advanced | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Stress independent handshakes |
+| 19 | 4 | CMOS-Circuit-Simulation | CMOS | Intermediate | ngspice | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Sweep inverter transfer curve |
+| 20 | 4 | Low-Power-RTL-Design | Low power | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Compare switching activity |
+| 21 | 5 | RTL-Synthesis-Laboratory | Synthesis | Intermediate | Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Record mapped cells |
+| 22 | 5 | RTL-to-GDSII-OpenLane | Physical design | Advanced | OpenLane, OpenROAD, PDK | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Report PDK version and DRC |
+| 23 | 5 | Static-Timing-Analysis-Lab | Timing | Advanced | OpenSTA, Liberty | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check setup and hold slack |
+| 24 | 5 | RISC-V-Single-Cycle-Processor | RV32I | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Document opcode subset and test traces |
+| 25 | 5 | RISC-V-Pipelined-Processor | Pipeline | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check stalls, bypasses and flushes |
+| 26 | 6 | Cache-Memory-Simulator | Architecture | Intermediate | Python, NumPy | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare LRU and FIFO |
+| 27 | 6 | Branch-Prediction-Architecture | Architecture | Intermediate | Python, NumPy | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure predictor accuracy |
+| 28 | 6 | AES128-Hardware-Accelerator | Crypto RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check standard AES known answers |
+| 29 | 6 | FPGA-Digital-System-Design | FPGA | Intermediate | FPGA toolchain, Icarus | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Distinguish simulation and board tests |
+| 30 | 6 | Embedded-C-Programming-Lab | Firmware | Beginner | GCC, MCU emulator | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check timer and GPIO interrupts |
+| 31 | 7 | FreeRTOS-Embedded-Projects | RTOS | Intermediate | FreeRTOS, GCC | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure priority inversion |
+| 32 | 7 | Arduino-Sensor-Interfacing | Sensors | Beginner | Arduino CLI, simulator | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Inject out-of-range data |
+| 33 | 7 | IMU-Based-Posture-Monitoring | IMU | Intermediate | Arduino CLI, simulator | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Calibrate MPU6050 offsets |
+| 34 | 7 | 8085-Assembly-Programming-Lab | Assembly | Beginner | 8085 simulator | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Trace flags and registers |
+| 35 | 7 | 8051-Microcontroller-Lab | MCU | Intermediate | SDCC, uCsim | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Verify UART timer reload |
+| 36 | 8 | Analog-Communication-Lab | Analog comms | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare AM, FM and PM spectra |
+| 37 | 8 | Digital-Modulation-Simulator | Digital comms | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare BER against theory |
+| 38 | 8 | OFDM-Communication-System | Multicarrier | Advanced | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Sweep cyclic prefix and SNR |
+| 39 | 8 | Error-Correction-Coding-Lab | Coding | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Inject correctable errors |
+| 40 | 8 | Information-Theory-Toolkit | Information | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check entropy and coding bounds |
+| 41 | 9 | DSP-Algorithms-Library | DSP | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare DFT and Goertzel to FFT |
+| 42 | 9 | FIR-Filter-Hardware-Accelerator | DSP RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Quantify fixed-point error |
+| 43 | 9 | Digital-Filter-Design-Lab | Filters | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure passband ripple |
+| 44 | 9 | Real-Time-Audio-Spectrum-Analyzer | Spectrum | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check tone amplitude and latency |
+| 45 | 9 | Signals-and-Systems-Laboratory | Signals | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare transform pairs |
+| 46 | 10 | Audio-Mixer-Amplifier-PCB | Audio PCB | Advanced | KiCad, ngspice | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Simulate LM358 and LM386 headroom |
+| 47 | 10 | Analog-Circuit-Design-Lab | Analog | Intermediate | ngspice | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure gain and bandwidth |
+| 48 | 10 | Automatic-Water-Pump-Controller-PCB | Control PCB | Intermediate | KiCad, ngspice | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Sweep sensor hysteresis |
+| 49 | 10 | Control-System-Analysis-Lab | Control | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Plot Bode, Nyquist and root locus |
+| 50 | 10 | PID-Controller-Design | Feedback | Intermediate | Python, SciPy, Matplotlib | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure settling and overshoot |

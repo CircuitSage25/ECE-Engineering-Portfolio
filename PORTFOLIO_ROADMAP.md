@@ -1,0 +1,83 @@
+# Portfolio roadmap
+
+Each phase contains five independent projects. Start a new phase only on explicit instruction.
+
+## Day 1 · Verilog and digital electronics
+
+1. `Verilog-Digital-Logic-Library` — Parameterize routing widths.
+2. `Verilog-Arithmetic-Circuits` — Compare mapped carry delays.
+3. `Verilog-Sequential-Circuits` — Verify more register widths.
+4. `HDLBits-Verilog-Solutions` — Extend exercise set.
+5. `FSM-Design-Collection` — Prove liveness formally.
+
+## Day 2 · RTL design and hardware protocols
+
+6. `ALU32-RTL-Design` — Check signed overflow.
+7. `UART-Controller-RTL` — Sweep baud mismatch.
+8. `SPI-I2C-Protocol-Controllers` — Exercise clock stretching.
+9. `Asynchronous-FIFO-Design` — Prove pointer safety.
+10. `AXI4-Lite-Controller` — Stall channels independently.
+
+## Day 3 · SystemVerilog
+
+11. `SystemVerilog-Fundamentals` — Test packed layouts and modports.
+12. `SystemVerilog-OOP-Lab` — Compare polymorphic transactions.
+13. `SystemVerilog-Assertions` — Inject assertion failures.
+14. `Constrained-Random-Verification` — Check seed reproducibility.
+15. `Functional-Coverage-Lab` — Measure cross coverage.
+
+## Day 4 · Design verification and CMOS
+
+16. `Dual-Port-RAM-Verification` — Specify same-address collisions.
+17. `UVM-Verification-Lab` — Validate UVM runtime before scoreboard.
+18. `AXI4-Lite-Protocol-Verification` — Stress independent handshakes.
+19. `CMOS-Circuit-Simulation` — Sweep inverter transfer curve.
+20. `Low-Power-RTL-Design` — Compare switching activity.
+
+## Day 5 · VLSI and computer architecture
+
+21. `RTL-Synthesis-Laboratory` — Record mapped cells.
+22. `RTL-to-GDSII-OpenLane` — Report PDK version and DRC.
+23. `Static-Timing-Analysis-Lab` — Check setup and hold slack.
+24. `RISC-V-Single-Cycle-Processor` — Document opcode subset and test traces.
+25. `RISC-V-Pipelined-Processor` — Check stalls, bypasses and flushes.
+
+## Day 6 · Computer architecture and FPGA
+
+26. `Cache-Memory-Simulator` — Compare LRU and FIFO.
+27. `Branch-Prediction-Architecture` — Measure predictor accuracy.
+28. `AES128-Hardware-Accelerator` — Check standard AES known answers.
+29. `FPGA-Digital-System-Design` — Distinguish simulation and board tests.
+30. `Embedded-C-Programming-Lab` — Check timer and GPIO interrupts.
+
+## Day 7 · Embedded systems and microcontrollers
+
+31. `FreeRTOS-Embedded-Projects` — Measure priority inversion.
+32. `Arduino-Sensor-Interfacing` — Inject out-of-range data.
+33. `IMU-Based-Posture-Monitoring` — Calibrate MPU6050 offsets.
+34. `8085-Assembly-Programming-Lab` — Trace flags and registers.
+35. `8051-Microcontroller-Lab` — Verify UART timer reload.
+
+## Day 8 · Communication systems
+
+36. `Analog-Communication-Lab` — Compare AM, FM and PM spectra.
+37. `Digital-Modulation-Simulator` — Compare BER against theory.
+38. `OFDM-Communication-System` — Sweep cyclic prefix and SNR.
+39. `Error-Correction-Coding-Lab` — Inject correctable errors.
+40. `Information-Theory-Toolkit` — Check entropy and coding bounds.
+
+## Day 9 · Digital signal processing
+
+41. `DSP-Algorithms-Library` — Compare DFT and Goertzel to FFT.
+42. `FIR-Filter-Hardware-Accelerator` — Quantify fixed-point error.
+43. `Digital-Filter-Design-Lab` — Measure passband ripple.
+44. `Real-Time-Audio-Spectrum-Analyzer` — Check tone amplitude and latency.
+45. `Signals-and-Systems-Laboratory` — Compare transform pairs.
+
+## Day 10 · Analog electronics, PCB and control
+
+46. `Audio-Mixer-Amplifier-PCB` — Simulate LM358 and LM386 headroom.
+47. `Analog-Circuit-Design-Lab` — Measure gain and bandwidth.
+48. `Automatic-Water-Pump-Controller-PCB` — Sweep sensor hysteresis.
+49. `Control-System-Analysis-Lab` — Plot Bode, Nyquist and root locus.
+50. `PID-Controller-Design` — Measure settling and overshoot.

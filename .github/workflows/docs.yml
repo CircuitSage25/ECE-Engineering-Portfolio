@@ -1,0 +1,11 @@
+name: Portfolio consistency
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

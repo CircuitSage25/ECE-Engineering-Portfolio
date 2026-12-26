@@ -1,0 +1,15 @@
+# Toolchain
+
+Use a Linux shell and Python 3.10 or later. On Debian or Ubuntu run
+
+```sh
+sudo apt-get update
+sudo apt-get install git make python3 iverilog verilator yosys gtkwave
+iverilog -V
+verilator --version
+yosys -V
+```
+
+The local Day 1 baseline is Debian 13, Icarus 12.0, Verilator 5.032 and Yosys 0.52. In each design repository run `make verify`. Inspect `build/trace.vcd` with GTKWave and compare the log with `results/`. See the individual README for optional screenshot dependencies.
+
+For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.
