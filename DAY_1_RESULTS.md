@@ -15,9 +15,9 @@ Each suite runs against the Verilog source using **Icarus Verilog 12.0** and **V
 |---|---|---|---|---|---|---|---|
 | Verilog-Digital-Logic-Library | [Verilog-Digital-Logic-Library](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) | IMPLEMENTED | VERIFIED | All 2,048 binary inputs | 3/3 clean runs, 3/3 faults caught | Four-bit data | Parameterize width |
 | Verilog-Arithmetic-Circuits | [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) | IMPLEMENTED | VERIFIED | 1,024 input vectors across both modes | 3/3 clean runs, 3/3 faults caught | Unmapped delay | Compare mapped delays |
-| Verilog-Sequential-Circuits | Pending | IMPLEMENTED | VERIFIED | 274 cycles, all 64 control patterns | 3/3 clean runs, 3/3 faults caught | Ideal clock | Prove hold properties |
+| Verilog-Sequential-Circuits | [Verilog-Sequential-Circuits](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) | IMPLEMENTED | VERIFIED | 274 cycles, all 64 control patterns | 3/3 clean runs, 3/3 faults caught | Ideal clock | Prove hold properties |
 | HDLBits-Verilog-Solutions | [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) | IMPLEMENTED | VERIFIED | 512 cycles, all 128 adder inputs | 3/3 clean runs, 3/3 faults caught | No external acceptance | Expand the exercise set |
-| FSM-Design-Collection | Pending | IMPLEMENTED | VERIFIED | 2,339 cycles, all 12 credit and payment pairs | 3/3 clean runs, 3/3 faults caught | Ideal tick source | Prove eventual service |
+| FSM-Design-Collection | [FSM-Design-Collection](https://github.com/CircuitSage25/FSM-Design-Collection) | IMPLEMENTED | VERIFIED | 2,339 cycles, all 12 credit and payment pairs | 3/3 clean runs, 3/3 faults caught | Ideal tick source | Prove eventual service |
 
 ## Simulation screenshots
 
@@ -37,7 +37,7 @@ The following Chromium screenshots display selected intervals from actual Icarus
 
 ### 3. Latch transparency and wraparound
 
-`Verilog-Sequential-Circuits` · `PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4`
+[Verilog-Sequential-Circuits](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) · `PASS 274 cycles | 64 controls | up wraps 4 | down wraps 4`
 
 ![Latch transparency and wraparound](evidence/03.png)
 
@@ -49,6 +49,6 @@ The following Chromium screenshots display selected intervals from actual Icarus
 
 ### 5. Sequence, traffic and vending control
 
-`FSM-Design-Collection` · `PASS 2339 cycles | 206 matches | 528 sales | 5 change | 12 credit/coin pairs`
+[FSM-Design-Collection](https://github.com/CircuitSage25/FSM-Design-Collection) · `PASS 2339 cycles | 206 matches | 528 sales | 5 change | 12 credit/coin pairs`
 
 ![Sequence, traffic and vending control](evidence/05.png)
