@@ -4,10 +4,10 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 1 · Verilog and digital electronics
 
-1. `Verilog-Digital-Logic-Library` — Parameterize routing widths.
-2. `Verilog-Arithmetic-Circuits` — Compare mapped carry delays.
+1. [Verilog-Digital-Logic-Library](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) — Parameterize routing widths.
+2. [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) — Compare mapped carry delays.
 3. `Verilog-Sequential-Circuits` — Verify more register widths.
-4. `HDLBits-Verilog-Solutions` — Extend exercise set.
+4. [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) — Extend exercise set.
 5. `FSM-Design-Collection` — Prove liveness formally.
 
 ## Day 2 · RTL design and hardware protocols

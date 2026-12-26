@@ -2,7 +2,7 @@
 
 **Lawish Bhatia · IIIT Una · CircuitSage25**
 
-**5/50 projects verified locally** · 0 published · 10 phases
+**5/50 projects verified locally** · 3 published · 10 phases
 
 This index separates implementation, verification and publication so a reader can tell what was actually measured. The first phase covers combinational logic, arithmetic, storage, HDL exercises and controllers.
 
@@ -19,6 +19,8 @@ flowchart LR
 ```
 
 ## Verification and navigation
+
+[Day 1 verification report and waveform gallery](DAY_1_RESULTS.md) · Five testbenches, 15 clean simulation runs and 15 detected faults.
 
 Run `python3 scripts/check.py` with Python 3.10+ from this repository. It checks local document paths, numbering, phase sizes and roadmap consistency. GitHub links are added after publication. Local projects are sibling directories named exactly as in the tracker.
 
