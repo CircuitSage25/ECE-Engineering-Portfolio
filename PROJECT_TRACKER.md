@@ -4,11 +4,11 @@ Local verification covers the tests in each README. Synthesis denotes generic lo
 
 | # | Phase | Repository | Domain | Level | Tools | Implementation | Verification | Synthesis | Docs | GitHub URL | Publication | Next improvement |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | Verilog-Digital-Logic-Library | Logic | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Parameterize routing widths |
-| 2 | 1 | Verilog-Arithmetic-Circuits | Datapaths | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Compare mapped carry delays |
-| 3 | 1 | Verilog-Sequential-Circuits | Storage | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Verify more register widths |
-| 4 | 1 | HDLBits-Verilog-Solutions | HDL practice | Beginner | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Extend exercise set |
-| 5 | 1 | FSM-Design-Collection | Controllers | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Prove liveness formally |
+| 1 | 1 | Verilog-Digital-Logic-Library | Logic | Beginner | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | — | BLOCKED | Parameterize routing widths |
+| 2 | 1 | Verilog-Arithmetic-Circuits | Datapaths | Intermediate | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | — | BLOCKED | Compare mapped carry delays |
+| 3 | 1 | Verilog-Sequential-Circuits | Storage | Beginner | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | — | BLOCKED | Verify more register widths |
+| 4 | 1 | HDLBits-Verilog-Solutions | HDL practice | Beginner | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | — | BLOCKED | Extend exercise set |
+| 5 | 1 | FSM-Design-Collection | Controllers | Intermediate | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | — | BLOCKED | Prove liveness formally |
 | 6 | 2 | ALU32-RTL-Design | Datapaths | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check signed overflow |
 | 7 | 2 | UART-Controller-RTL | Serial RTL | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Sweep baud mismatch |
 | 8 | 2 | SPI-I2C-Protocol-Controllers | Serial RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Exercise clock stretching |

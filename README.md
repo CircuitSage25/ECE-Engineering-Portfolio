@@ -2,7 +2,7 @@
 
 **Lawish Bhatia · IIIT Una · CircuitSage25**
 
-**0/50 projects verified locally** · 0 published · 10 phases
+**5/50 projects verified locally** · 0 published · 10 phases
 
 This index separates implementation, verification and publication so a reader can tell what was actually measured. The first phase covers combinational logic, arithmetic, storage, HDL exercises and controllers.
 
