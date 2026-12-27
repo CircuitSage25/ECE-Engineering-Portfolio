@@ -15,6 +15,7 @@ rows = [r.split('|')[1:-1] for r in Path('PROJECT_TRACKER.md').read_text().split
         if re.match(r'^\| \d+ ', r)]
 assert len(rows) == 50
 roadmap = Path('PORTFOLIO_ROADMAP.md').read_text()
+assert re.findall(r'^## Day (\d+) · ', roadmap, re.M) == [str(n) for n in range(1, 11)]
 assert len({r[2] for r in rows}) == 50
 for i, row in enumerate(rows):
     assert len(row) == 13 and int(row[0]) == i + 1 and int(row[1]) == i // 5 + 1

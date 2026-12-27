@@ -10,7 +10,7 @@ Each phase contains five independent projects. Start a new phase only on explici
 4. [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) — Extend exercise set.
 5. [FSM-Design-Collection](https://github.com/CircuitSage25/FSM-Design-Collection) — Prove liveness formally.
 
-## RTL design and hardware protocols
+## Day 2 · RTL design and hardware protocols
 
 6. [ALU32-RTL-Design](https://github.com/CircuitSage25/ALU32-RTL-Design) — Compare mapped 8-, 16- and 32-bit adders.
 7. [UART-Controller-RTL](https://github.com/CircuitSage25/UART-Controller-RTL) — Sweep RX sampling phase and baud error.
