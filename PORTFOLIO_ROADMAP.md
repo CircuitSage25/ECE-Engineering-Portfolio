@@ -12,11 +12,11 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 2 · RTL design and hardware protocols
 
-6. `ALU32-RTL-Design` — Check signed overflow.
-7. `UART-Controller-RTL` — Sweep baud mismatch.
-8. `SPI-I2C-Protocol-Controllers` — Exercise clock stretching.
-9. `Asynchronous-FIFO-Design` — Prove pointer safety.
-10. `AXI4-Lite-Controller` — Stall channels independently.
+6. [ALU32-RTL-Design](https://github.com/CircuitSage25/ALU32-RTL-Design) — Exhaustively test W=4.
+7. [UART-Controller-RTL](https://github.com/CircuitSage25/UART-Controller-RTL) — Sweep sampling phase and baud error.
+8. [SPI-I2C-Protocol-Controllers](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) — Add repeated-START reads.
+9. [Asynchronous-FIFO-Design](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) — Prove pointer safety for arbitrary clock order.
+10. [AXI4-Lite-Controller](https://github.com/CircuitSage25/AXI4-Lite-Controller) — Check sustained back-to-back requests.
 
 ## Day 3 · SystemVerilog
 

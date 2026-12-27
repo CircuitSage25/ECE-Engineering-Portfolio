@@ -2,11 +2,21 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-**5 of 50 projects published** · Phase 1 of 10 · Verilog RTL and digital electronics
+**10 of 50 projects published** · 2 of 10 phases complete · Verilog RTL and hardware protocols
 
-[**Waveform gallery**](DAY_1_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+[**RTL and protocol results**](DAY_2_RESULTS.md) · [Digital logic results](DAY_1_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
 
-## Explore the designs
+## RTL design and hardware protocols
+
+| Project | Verification highlights |
+|---|---|
+| [06 · 32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | [66,560 vectors across 12 operations and four reserved opcodes](DAY_2_RESULTS.md#project-6) |
+| [07 · UART](https://github.com/CircuitSage25/UART-Controller-RTL) | [258 TX and 259 RX frames, including recovery after a framing error](DAY_2_RESULTS.md#project-7) |
+| [08 · SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | [256 SPI exchanges and 48 I²C write attempts, including 24 stretched clocks](DAY_2_RESULTS.md#project-8) |
+| [09 · Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | [745 ordered reads across three clock pairs and all 17 occupancy levels](DAY_2_RESULTS.md#project-9) |
+| [10 · AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | [288 writes and 576 reads with independent response stalls](DAY_2_RESULTS.md#project-10) |
+
+## Digital logic and sequential circuits
 
 | Verilog project | One result to inspect |
 |---|---|
@@ -18,7 +28,7 @@
 
 ## How the results were checked
 
-All five designs passed three simulation runs each. In a separate test, each bench rejected three deliberately faulty variants. The [verification report](DAY_1_RESULTS.md) records the test scope, limitations and results for each design.
+All ten designs passed three simulation runs each. In a separate test, each bench rejected three deliberately faulty variants. The [Day 1](DAY_1_RESULTS.md) and [Day 2](DAY_2_RESULTS.md) reports record scope, limitations and results.
 
 ```mermaid
 flowchart TD
@@ -48,7 +58,7 @@ Inspect `clk`, `bit_in`, `mealy` and `moore` around 35 and 55 ns. The [testbench
 
 Run `python3 scripts/check.py` with Python 3.10+ to check local links, project numbering and the five projects in each phase. Update the [tracker](PROJECT_TRACKER.md) after a project passes its checks and the remote commit is confirmed.
 
-Future pin candidates include the RISC-V pipeline, UVM lab, OpenLane flow, asynchronous FIFO, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
+The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) is the first completed pin candidate. Future candidates include the RISC-V pipeline, UVM lab, OpenLane flow, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
 
 [Contribution guide](CONTRIBUTING.md) · [Project outline](templates/PROJECT.md)
 

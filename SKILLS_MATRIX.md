@@ -3,7 +3,7 @@
 | Area | Projects | Evidence to review |
 |---|---|---|
 | Verilog and digital electronics | 1–5 | Parameterize routing widths, Compare mapped carry delays, Verify more register widths, Extend exercise set, Prove liveness formally |
-| RTL design and hardware protocols | 6–10 | Check signed overflow, Sweep baud mismatch, Exercise clock stretching, Prove pointer safety, Stall channels independently |
+| RTL design and hardware protocols | 6–10 | [Signed flags, serial framing, I²C clock stretching, FIFO ordering and AXI backpressure](DAY_2_RESULTS.md) |
 | SystemVerilog | 11–15 | Test packed layouts and modports, Compare polymorphic transactions, Inject assertion failures, Check seed reproducibility, Measure cross coverage |
 | Design verification and CMOS | 16–20 | Specify same-address collisions, Validate UVM runtime before scoreboard, Stress independent handshakes, Sweep inverter transfer curve, Compare switching activity |
 | VLSI and computer architecture | 21–25 | Record mapped cells, Report PDK version and DRC, Check setup and hold slack, Document opcode subset and test traces, Check stalls, bypasses and flushes |

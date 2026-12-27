@@ -9,11 +9,11 @@ Local verification covers the tests in each README. Synthesis denotes generic lo
 | 3 | 1 | Verilog-Sequential-Circuits | Storage | Beginner | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/Verilog-Sequential-Circuits | PUBLISHED | Verify more register widths |
 | 4 | 1 | HDLBits-Verilog-Solutions | HDL practice | Beginner | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/HDLBits-Verilog-Solutions | PUBLISHED | Extend exercise set |
 | 5 | 1 | FSM-Design-Collection | Controllers | Intermediate | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/FSM-Design-Collection | PUBLISHED | Prove liveness formally |
-| 6 | 2 | ALU32-RTL-Design | Datapaths | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check signed overflow |
-| 7 | 2 | UART-Controller-RTL | Serial RTL | Intermediate | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Sweep baud mismatch |
-| 8 | 2 | SPI-I2C-Protocol-Controllers | Serial RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Exercise clock stretching |
-| 9 | 2 | Asynchronous-FIFO-Design | CDC | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Prove pointer safety |
-| 10 | 2 | AXI4-Lite-Controller | Bus RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Stall channels independently |
+| 6 | 2 | ALU32-RTL-Design | Datapaths | Intermediate | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/ALU32-RTL-Design | PUBLISHED | Exhaustively test W=4 |
+| 7 | 2 | UART-Controller-RTL | Serial RTL | Intermediate | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/UART-Controller-RTL | PUBLISHED | Sweep sampling phase and baud error |
+| 8 | 2 | SPI-I2C-Protocol-Controllers | Serial RTL | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers | PUBLISHED | Add repeated-START reads |
+| 9 | 2 | Asynchronous-FIFO-Design | CDC | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/Asynchronous-FIFO-Design | PUBLISHED | Prove pointer safety for arbitrary clock order |
+| 10 | 2 | AXI4-Lite-Controller | Bus RTL | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/AXI4-Lite-Controller | PUBLISHED | Check sustained back-to-back requests |
 | 11 | 3 | SystemVerilog-Fundamentals | SV types | Beginner | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Test packed layouts and modports |
 | 12 | 3 | SystemVerilog-OOP-Lab | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare polymorphic transactions |
 | 13 | 3 | SystemVerilog-Assertions | Verification | Intermediate | Verilator, SV | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Inject assertion failures |

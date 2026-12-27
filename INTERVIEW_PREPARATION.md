@@ -9,5 +9,10 @@ Explain the design choice, show a failure case and name the limit of the evidenc
 | What happens between clock edges? | Change data while a latch is open. Compare its output with an edge-triggered register. |
 | Why test internal carries? | A correct final sum can hide a miswired exported carry vector. |
 | Can 10101 produce two matches? | Explain suffix retention and the Mealy versus Moore observation point. |
+| [Does the sign bit tell you whether overflow occurred?](DAY_2_RESULTS.md#project-6) | Compare unsigned carry and signed range on 0x7FFFFFFF + 1. |
+| [What if the baud divisor changes during a byte?](DAY_2_RESULTS.md#project-7) | Show the captured period in the first frame, then explain the timing error of a mismatched peer. |
+| [Why monitor the SPI pins as well as loopback?](DAY_2_RESULTS.md#project-8) | Both endpoints can agree on the wrong wire order. Check against the expected MSB first. |
+| [Why can full stay high after a pop?](DAY_2_RESULTS.md#project-9) | Show the delayed Gray pointer and distinguish a conservative flag from data loss. |
+| [What if W arrives before AW?](DAY_2_RESULTS.md#project-10) | Track the saved strobes and data until the address arrives, then stall BREADY. |
 
 For future work, bring an actual artifact such as a timing report, BER plot or interrupt trace. Separate model assumptions, simulation evidence and lab measurements.
