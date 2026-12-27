@@ -6,8 +6,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = json.loads((ROOT / "evidence/day2.json").read_text())
-REPORT = (ROOT / "DAY_2_RESULTS.md").read_text()
+MANIFEST = json.loads((ROOT / "evidence/rtl_revisions.json").read_text())
+REPORT = (ROOT / "RTL_PROTOCOL_RESULTS.md").read_text()
 
 
 def check(number, name, sha, folder):

@@ -1,13 +1,13 @@
-# Phase 0 and Day 1 · Verification record
+# Digital logic and sequential circuits
 
-## Phase 0
+## Portfolio infrastructure
 
 | Repository | GitHub | Implementation | Verification | Tools and checks | Result | Limit and next step |
 |---|---|---|---|---|---|---|
 | CircuitSage25 | [CircuitSage25](https://github.com/CircuitSage25/CircuitSage25) | IMPLEMENTED | VERIFIED | Python, Git, local link check and remote commit comparison | Profile and original SVG assets present | Refresh links as projects are published |
 | ECE-Engineering-Portfolio | [ECE-Engineering-Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) | IMPLEMENTED | VERIFIED | Python, Git, numbering and local link checks | 50 unique projects in 10 phases | Maintain evidence for each subsequent phase |
 
-## Day 1
+## Verification results
 
 Each suite runs against the Verilog source using **Icarus Verilog 12.0** and **Verilator 5.032**, then against a flattened **Yosys 0.52** generic netlist using Icarus. Each of the three runs must pass the testbench assertions. Counts below are per execution. Three intentionally faulty copies per project were also tested. All 15 faults were detected.
 

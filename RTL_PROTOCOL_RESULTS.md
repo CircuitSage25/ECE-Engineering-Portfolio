@@ -1,6 +1,6 @@
-# Day 2 · RTL design and hardware protocols
+# RTL design and hardware protocols
 
-[Portfolio](README.md) · [Project tracker](PROJECT_TRACKER.md) · [Day 1 results](DAY_1_RESULTS.md) · [Tested revisions](evidence/day2.json)
+[Portfolio](README.md) · [Project tracker](PROJECT_TRACKER.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Tested revisions](evidence/rtl_revisions.json)
 
 **5 projects · 25 passing simulations · 15 injected faults detected**
 
@@ -16,7 +16,7 @@ Each project has two self-checking benches. The standalone Verilog-2005 bench ru
 
 ## Reproduce the checks
 
-Run `python3 scripts/verify_day2.py` from this portfolio with Git, Python 3 and Icarus Verilog installed. The [runner](scripts/verify_day2.py) fetches the five exact revisions into temporary directories, runs each standalone Verilog test and compares all seven screenshots with the source repositories. It requires network access.
+Run `python3 scripts/verify_rtl.py` from this portfolio with Git, Python 3 and Icarus Verilog installed. The [runner](scripts/verify_rtl.py) fetches the five exact revisions into temporary directories, runs each standalone Verilog test and compares all seven screenshots with the source repositories. It requires network access.
 
 For a full regression, follow the [tool setup](TOOLS_AND_SETUP.md) and run `make verify` in a design repository. Inspect `build/trace.vcd` and `build/netlist.vcd` with GTKWave. Each screenshot shows an interval of the RTL simulation with the console summaries below it.
 

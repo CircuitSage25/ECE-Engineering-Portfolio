@@ -22,15 +22,18 @@ for i, row in enumerate(rows):
     assert (row[11].strip() == 'PUBLISHED') == row[10].strip().startswith('https://github.com/CircuitSage25/')
 print('PASS 50 unique projects in 10 phases')
 
-manifest = json.loads(Path("evidence/day2.json").read_text())
-day2 = Path("DAY_2_RESULTS.md").read_text()
+manifest = json.loads(Path("evidence/rtl_revisions.json").read_text())
+rtl_report = Path("RTL_PROTOCOL_RESULTS.md").read_text()
 for number in range(6, 11):
     project = manifest[str(number)]
     row = rows[number-1]
     assert row[2].strip() == project["repository"] and row[11].strip() == "PUBLISHED"
-    assert f'{row[10].strip()}/blob/{project["commit"]}/rtl/design.v' in day2
-    assert f'{row[10].strip()}/actions/runs/{project["run"]}' in day2
-    assert f'<a name="project-{number}"></a>' in day2
-    assert f'(evidence/{number:02}.png)' in day2
-assert '(evidence/08-i2c.png)' in day2 and '(evidence/08-read.png)' in day2
-print("PASS Day 2 repository, revision, run and screenshot references")
+    assert f'{row[10].strip()}/blob/{project["commit"]}/rtl/design.v' in rtl_report
+    assert f'{row[10].strip()}/actions/runs/{project["run"]}' in rtl_report
+    assert f'<a name="project-{number}"></a>' in rtl_report
+    assert f'(evidence/{number:02}.png)' in rtl_report
+assert '(evidence/08-i2c.png)' in rtl_report and '(evidence/08-read.png)' in rtl_report
+print("PASS RTL and protocol repository, revision, run and screenshot references")
+
+# Keep the schedule in the roadmap, including when linking to reports.
+assert not re.search(r'(?i)(?<![a-z])days?[ _-]*\d', Path('README.md').read_text()), 'README contains a schedule label'

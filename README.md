@@ -2,21 +2,21 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-**10 of 50 projects published** · 2 of 10 phases complete · Verilog RTL and hardware protocols
+**10 of 50 projects published** · Verilog RTL and hardware protocols
 
-[**RTL and protocol results**](DAY_2_RESULTS.md) · [Digital logic results](DAY_1_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+[**RTL and protocol results**](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
 
 ## RTL design and hardware protocols
 
-Each design includes a standalone Verilog-2005 test and a SystemVerilog regression. The [verification report](DAY_2_RESULTS.md) links each result to the exact commit tested.
+Each design includes a standalone Verilog-2005 test and a SystemVerilog regression. The [verification report](RTL_PROTOCOL_RESULTS.md) links each result to the exact commit tested.
 
 | Project | Main simulation | Verilog test and CI |
 |---|---|---|
-| [06 · 32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | [66,560 vectors at W=32](DAY_2_RESULTS.md#project-6) | [Check](https://github.com/CircuitSage25/ALU32-RTL-Design/blob/e3c950317213c7fbaf3255c751a7a64228f626e4/tb/check_v.v) · [CI](https://github.com/CircuitSage25/ALU32-RTL-Design/actions/runs/52079689901) |
-| [07 · UART](https://github.com/CircuitSage25/UART-Controller-RTL) | [258 TX and 259 RX frames](DAY_2_RESULTS.md#project-7) | [Check](https://github.com/CircuitSage25/UART-Controller-RTL/blob/5718fb5078774690f271f706b3a97150e0302bad/tb/check_v.v) · [CI](https://github.com/CircuitSage25/UART-Controller-RTL/actions/runs/52079352087) |
-| [08 · SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | [256 SPI exchanges, 48 raw I²C attempts, 256 register writes and 256 reads](DAY_2_RESULTS.md#project-8) | [Check](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/blob/e209f522c533217742453cd47f1086341de3eac6/tb/check_v.v) · [CI](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/actions/runs/52079642145) |
-| [09 · Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | [745 ordered reads with three clock pairs](DAY_2_RESULTS.md#project-9) | [Check](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/b0665285330ab80068c7e7a90626f6963d419694/tb/check_v.v) · [CI](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/actions/runs/52079253042) |
-| [10 · AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | [288 writes and 576 reads with independent stalls](DAY_2_RESULTS.md#project-10) | [Check](https://github.com/CircuitSage25/AXI4-Lite-Controller/blob/d390b58cc2c26121f615bf37397bc94dddc39747/tb/check_v.v) · [CI](https://github.com/CircuitSage25/AXI4-Lite-Controller/actions/runs/52078951454) |
+| [06 · 32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | [66,560 vectors at W=32](RTL_PROTOCOL_RESULTS.md#project-6) | [Check](https://github.com/CircuitSage25/ALU32-RTL-Design/blob/e3c950317213c7fbaf3255c751a7a64228f626e4/tb/check_v.v) · [CI](https://github.com/CircuitSage25/ALU32-RTL-Design/actions/runs/52079689901) |
+| [07 · UART](https://github.com/CircuitSage25/UART-Controller-RTL) | [258 TX and 259 RX frames](RTL_PROTOCOL_RESULTS.md#project-7) | [Check](https://github.com/CircuitSage25/UART-Controller-RTL/blob/5718fb5078774690f271f706b3a97150e0302bad/tb/check_v.v) · [CI](https://github.com/CircuitSage25/UART-Controller-RTL/actions/runs/52079352087) |
+| [08 · SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | [256 SPI exchanges, 48 raw I²C attempts, 256 register writes and 256 reads](RTL_PROTOCOL_RESULTS.md#project-8) | [Check](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/blob/e209f522c533217742453cd47f1086341de3eac6/tb/check_v.v) · [CI](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/actions/runs/52079642145) |
+| [09 · Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | [745 ordered reads with three clock pairs](RTL_PROTOCOL_RESULTS.md#project-9) | [Check](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/b0665285330ab80068c7e7a90626f6963d419694/tb/check_v.v) · [CI](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/actions/runs/52079253042) |
+| [10 · AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | [288 writes and 576 reads with independent stalls](RTL_PROTOCOL_RESULTS.md#project-10) | [Check](https://github.com/CircuitSage25/AXI4-Lite-Controller/blob/d390b58cc2c26121f615bf37397bc94dddc39747/tb/check_v.v) · [CI](https://github.com/CircuitSage25/AXI4-Lite-Controller/actions/runs/52078951454) |
 
 ## Digital logic and sequential circuits
 
@@ -30,7 +30,7 @@ Each design includes a standalone Verilog-2005 test and a SystemVerilog regressi
 
 ## How the results were checked
 
-The ten projects have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DAY_1_RESULTS.md) and [RTL and protocol](DAY_2_RESULTS.md) reports for the test conditions and limits.
+The ten projects have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DIGITAL_LOGIC_RESULTS.md) and [RTL and protocol](RTL_PROTOCOL_RESULTS.md) reports for the test conditions and limits.
 
 ```mermaid
 flowchart TD
@@ -42,20 +42,20 @@ flowchart TD
   E --> F[Compare summaries and inspect waveforms]
 ```
 
-## Run the five Day 2 Verilog tests
+## Run the RTL and protocol tests
 
 Install Git, Python 3 and Icarus Verilog. From this portfolio checkout, run
 
 ```sh
-python3 scripts/verify_day2.py
+python3 scripts/verify_rtl.py
 ```
 
-The script fetches the [tested revisions](evidence/day2.json), runs their Verilog-2005 benches and compares the seven screenshots with this gallery. In an individual project, use `make verilog` for the standalone test or `make verify` for the [full toolchain](TOOLS_AND_SETUP.md).
+The script fetches the [tested revisions](evidence/rtl_revisions.json), runs their Verilog-2005 benches and compares the seven screenshots with this gallery. In an individual project, use `make verilog` for the standalone test or `make verify` for the [full toolchain](TOOLS_AND_SETUP.md).
 
 <details>
 <summary><strong>Portfolio maintenance and planned highlights</strong></summary>
 
-Run `python3 scripts/check.py` with Python 3.10+ to check local links, project numbering and the five projects in each phase. Update the [tracker](PROJECT_TRACKER.md) after a project passes its checks and the remote commit is confirmed.
+Run `python3 scripts/check.py` with Python 3.10+ to check local links, project numbering and roadmap coverage. Update the [tracker](PROJECT_TRACKER.md) after a project passes its checks and the remote commit is confirmed.
 
 The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) is the first completed pin candidate. Future candidates include the RISC-V pipeline, UVM lab, OpenLane flow, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
 

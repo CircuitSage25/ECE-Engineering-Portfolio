@@ -15,6 +15,6 @@ jobs:
         shell: bash
       - name: Install Icarus Verilog
         run: sudo apt-get update && sudo apt-get install -y iverilog
-      - name: Replay five pinned Day 2 Verilog benches
-        run: python3 scripts/verify_day2.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Replay five pinned RTL and protocol benches
+        run: python3 scripts/verify_rtl.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

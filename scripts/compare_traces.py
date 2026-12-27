@@ -1,4 +1,4 @@
-"""Compare Day 2 Icarus bench outputs at every recorded simulation timestamp.
+"""Compare RTL and protocol bench outputs at every recorded simulation timestamp.
 
 Run after make verify in each project. Give the directory containing the five
 repositories, or the Waveforms directory from the accompanying archive.
