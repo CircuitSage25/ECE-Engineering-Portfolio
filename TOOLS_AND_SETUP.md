@@ -12,4 +12,6 @@ yosys -V
 
 The local baseline for Days 1 and 2 is Debian 13, Icarus 12.0, Verilator 5.032 and Yosys 0.52. In each design repository run `make verify`. Inspect `build/trace.vcd` with GTKWave and compare the log with `results/`. See the individual README for optional screenshot dependencies.
 
+For Day 2, run `make verilog` inside a project with Icarus, Make and Python 3. The optional portfolio command `python3 scripts/verify_day2.py` uses Git and network access to fetch each pinned project and replay its Verilog-2005 bench.
+
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

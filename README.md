@@ -8,13 +8,15 @@
 
 ## RTL design and hardware protocols
 
-| Project | Verification highlights |
-|---|---|
-| [06 · 32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | [66,560 vectors across 12 operations and four reserved opcodes](DAY_2_RESULTS.md#project-6) |
-| [07 · UART](https://github.com/CircuitSage25/UART-Controller-RTL) | [258 TX and 259 RX frames, including recovery after a framing error](DAY_2_RESULTS.md#project-7) |
-| [08 · SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | [256 SPI exchanges and 48 I²C write attempts, including 24 stretched clocks](DAY_2_RESULTS.md#project-8) |
-| [09 · Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | [745 ordered reads across three clock pairs and all 17 occupancy levels](DAY_2_RESULTS.md#project-9) |
-| [10 · AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | [288 writes and 576 reads with independent response stalls](DAY_2_RESULTS.md#project-10) |
+Each design includes a standalone Verilog-2005 test and a SystemVerilog regression. The [verification report](DAY_2_RESULTS.md) links each result to the exact commit tested.
+
+| Project | Main simulation | Verilog test and CI |
+|---|---|---|
+| [06 · 32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | [66,560 vectors at W=32](DAY_2_RESULTS.md#project-6) | [Check](https://github.com/CircuitSage25/ALU32-RTL-Design/blob/e3c950317213c7fbaf3255c751a7a64228f626e4/tb/check_v.v) · [CI](https://github.com/CircuitSage25/ALU32-RTL-Design/actions/runs/52079689901) |
+| [07 · UART](https://github.com/CircuitSage25/UART-Controller-RTL) | [258 TX and 259 RX frames](DAY_2_RESULTS.md#project-7) | [Check](https://github.com/CircuitSage25/UART-Controller-RTL/blob/5718fb5078774690f271f706b3a97150e0302bad/tb/check_v.v) · [CI](https://github.com/CircuitSage25/UART-Controller-RTL/actions/runs/52079352087) |
+| [08 · SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | [256 SPI exchanges, 48 raw I²C attempts, 256 register writes and 256 reads](DAY_2_RESULTS.md#project-8) | [Check](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/blob/e209f522c533217742453cd47f1086341de3eac6/tb/check_v.v) · [CI](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers/actions/runs/52079642145) |
+| [09 · Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | [745 ordered reads with three clock pairs](DAY_2_RESULTS.md#project-9) | [Check](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/b0665285330ab80068c7e7a90626f6963d419694/tb/check_v.v) · [CI](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/actions/runs/52079253042) |
+| [10 · AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | [288 writes and 576 reads with independent stalls](DAY_2_RESULTS.md#project-10) | [Check](https://github.com/CircuitSage25/AXI4-Lite-Controller/blob/d390b58cc2c26121f615bf37397bc94dddc39747/tb/check_v.v) · [CI](https://github.com/CircuitSage25/AXI4-Lite-Controller/actions/runs/52078951454) |
 
 ## Digital logic and sequential circuits
 
@@ -28,7 +30,7 @@
 
 ## How the results were checked
 
-All ten designs passed three simulation runs each. In a separate test, each bench rejected three deliberately faulty variants. The [Day 1](DAY_1_RESULTS.md) and [Day 2](DAY_2_RESULTS.md) reports record scope, limitations and results.
+The ten projects have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DAY_1_RESULTS.md) and [RTL and protocol](DAY_2_RESULTS.md) reports for the test conditions and limits.
 
 ```mermaid
 flowchart TD
@@ -40,18 +42,15 @@ flowchart TD
   E --> F[Compare summaries and inspect waveforms]
 ```
 
-## Reproduce the overlapping matches
+## Run the five Day 2 Verilog tests
 
-Install the [Linux toolchain](TOOLS_AND_SETUP.md), then run
+Install Git, Python 3 and Icarus Verilog. From this portfolio checkout, run
 
 ```sh
-git clone https://github.com/CircuitSage25/FSM-Design-Collection.git
-cd FSM-Design-Collection
-make verify
-gtkwave build/trace.vcd
+python3 scripts/verify_day2.py
 ```
 
-Inspect `clk`, `bit_in`, `mealy` and `moore` around 35 and 55 ns. The [testbench](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/tb/bench.sv) checks the Mealy signal before each rising edge and the Moore signal after it.
+The script fetches the [tested revisions](evidence/day2.json), runs their Verilog-2005 benches and compares the seven screenshots with this gallery. In an individual project, use `make verilog` for the standalone test or `make verify` for the [full toolchain](TOOLS_AND_SETUP.md).
 
 <details>
 <summary><strong>Portfolio maintenance and planned highlights</strong></summary>

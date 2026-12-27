@@ -12,11 +12,11 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 2 · RTL design and hardware protocols
 
-6. [ALU32-RTL-Design](https://github.com/CircuitSage25/ALU32-RTL-Design) — Exhaustively test W=4.
-7. [UART-Controller-RTL](https://github.com/CircuitSage25/UART-Controller-RTL) — Sweep sampling phase and baud error.
-8. [SPI-I2C-Protocol-Controllers](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) — Add repeated-START reads.
-9. [Asynchronous-FIFO-Design](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) — Prove pointer safety for arbitrary clock order.
-10. [AXI4-Lite-Controller](https://github.com/CircuitSage25/AXI4-Lite-Controller) — Check sustained back-to-back requests.
+6. [ALU32-RTL-Design](https://github.com/CircuitSage25/ALU32-RTL-Design) — Compare mapped 8-, 16- and 32-bit adders.
+7. [UART-Controller-RTL](https://github.com/CircuitSage25/UART-Controller-RTL) — Sweep RX sampling phase and baud error.
+8. [SPI-I2C-Protocol-Controllers](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) — Add multi-byte reads and bus recovery.
+9. [Asynchronous-FIFO-Design](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) — Prove pointer safety across arbitrary clock interleavings.
+10. [AXI4-Lite-Controller](https://github.com/CircuitSage25/AXI4-Lite-Controller) — Prove response stability for arbitrary stalls.
 
 ## Day 3 · SystemVerilog
 

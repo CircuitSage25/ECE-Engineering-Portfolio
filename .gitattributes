@@ -1,2 +1,2 @@
-# Documentation repository. Omit the Markdown link checker from statistics.
-scripts/check.py linguist-detectable=false
+# Documentation repository with supporting test runners.
+scripts/** -linguist-detectable

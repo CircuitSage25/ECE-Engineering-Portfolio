@@ -14,5 +14,7 @@ Explain the design choice, show a failure case and name the limit of the evidenc
 | [Why monitor the SPI pins as well as loopback?](DAY_2_RESULTS.md#project-8) | Both endpoints can agree on the wrong wire order. Check against the expected MSB first. |
 | [Why can full stay high after a pop?](DAY_2_RESULTS.md#project-9) | Show the delayed Gray pointer and distinguish a conservative flag from data loss. |
 | [What if W arrives before AW?](DAY_2_RESULTS.md#project-10) | Track the saved strobes and data until the address arrives, then stall BREADY. |
+| [Why use repeated START?](DAY_2_RESULTS.md#project-8) | The controller writes the register index and changes direction without releasing the bus. The last read byte ends with a controller NACK. |
+| [How do you release reset with a stopped clock?](DAY_2_RESULTS.md#project-9) | Assert both domains asynchronously. Each local synchronizer waits for its own clock before releasing the pointer and flag logic. |
 
 For future work, bring an actual artifact such as a timing report, BER plot or interrupt trace. Separate model assumptions, simulation evidence and lab measurements.
