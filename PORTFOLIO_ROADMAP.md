@@ -20,11 +20,11 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 3 · SystemVerilog
 
-11. `SystemVerilog-Fundamentals` — Test packed layouts and modports.
-12. `SystemVerilog-OOP-Lab` — Compare polymorphic transactions.
-13. `SystemVerilog-Assertions` — Inject assertion failures.
-14. `Constrained-Random-Verification` — Check seed reproducibility.
-15. `Functional-Coverage-Lab` — Measure cross coverage.
+11. [SystemVerilog-Fundamentals](https://github.com/CircuitSage25/SystemVerilog-Fundamentals) — Add a ready/valid input buffer.
+12. [SystemVerilog-OOP-Lab](https://github.com/CircuitSage25/SystemVerilog-OOP-Lab) — Queue multiple outstanding transactions.
+13. [SystemVerilog-Assertions](https://github.com/CircuitSage25/SystemVerilog-Assertions) — Prove response stability for arbitrary stalls.
+14. [Constrained-Random-Verification](https://github.com/CircuitSage25/Constrained-Random-Verification) — Measure operand bias across more seeds.
+15. [Functional-Coverage-Lab](https://github.com/CircuitSage25/Functional-Coverage-Lab) — Cross resets with pointer wraparound.
 
 ## Day 4 · Design verification and CMOS
 

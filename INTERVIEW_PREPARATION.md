@@ -16,5 +16,7 @@ Explain the design choice, show a failure case and name the limit of the evidenc
 | [What if W arrives before AW?](RTL_PROTOCOL_RESULTS.md#project-10) | Track the saved strobes and data until the address arrives, then stall BREADY. |
 | [Why use repeated START?](RTL_PROTOCOL_RESULTS.md#project-8) | The controller writes the register index and changes direction without releasing the bus. The last read byte ends with a controller NACK. |
 | [How do you release reset with a stopped clock?](RTL_PROTOCOL_RESULTS.md#project-9) | Assert both domains asynchronously. Each local synchronizer waits for its own clock before releasing the pointer and flag logic. |
+| [Why check the assertion checker?](SYSTEMVERILOG_RESULTS.md#lab-13) | Inject one violation at a time and require its own error signature. |
+| [What does complete coverage miss?](SYSTEMVERILOG_RESULTS.md#lab-15) | A FIFO can visit every bin and still return the wrong byte. Check it against a reference queue. |
 
 For future work, bring an actual artifact such as a timing report, BER plot or interrupt trace. Separate model assumptions, simulation evidence and lab measurements.

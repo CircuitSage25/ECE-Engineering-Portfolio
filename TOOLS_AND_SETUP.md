@@ -14,4 +14,17 @@ The local toolchain for the ten Verilog projects uses Debian 13, Icarus 12.0, Ve
 
 For the five RTL and protocol projects, run `make verilog` inside a project with Icarus, Make and Python 3. The optional portfolio command `python3 scripts/verify_rtl.py` uses Git and network access to fetch each pinned project and replay its Verilog-2005 bench.
 
+## SystemVerilog labs
+
+For each [SystemVerilog lab](SYSTEMVERILOG_RESULTS.md), install GNU Make and g++. With Python 3.12 in the lab root, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+make verify
+```
+
+The pinned Python wheel supplies `verilator-cli`. The randomized lab also installs Z3. Use `make synth` with Yosys 0.52 for the hardware module only. The packet decoder requires sv2v 0.0.13 for synthesis and supports `make netlist` with Icarus Verilog 12.0.
+
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

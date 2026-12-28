@@ -4,7 +4,7 @@
 |---|---|---|
 | Verilog and digital electronics | 1–5 | Parameterize routing widths, Compare mapped carry delays, Verify more register widths, Extend exercise set, Prove liveness formally |
 | RTL design and hardware protocols | 6–10 | [Signed flags, serial framing, I²C register readback, FIFO reset and AXI backpressure](RTL_PROTOCOL_RESULTS.md) |
-| SystemVerilog | 11–15 | Test packed layouts and modports, Compare polymorphic transactions, Inject assertion failures, Check seed reproducibility, Measure cross coverage |
+| SystemVerilog | 11–15 | [Packed interfaces, virtual methods, SVA, solver replay and FIFO cross coverage](SYSTEMVERILOG_RESULTS.md) |
 | Design verification and CMOS | 16–20 | Specify same-address collisions, Validate UVM runtime before scoreboard, Stress independent handshakes, Sweep inverter transfer curve, Compare switching activity |
 | VLSI and computer architecture | 21–25 | Record mapped cells, Report PDK version and DRC, Check setup and hold slack, Document opcode subset and test traces, Check stalls, bypasses and flushes |
 | Computer architecture and FPGA | 26–30 | Compare LRU and FIFO, Measure predictor accuracy, Check standard AES known answers, Distinguish simulation and board tests, Check timer and GPIO interrupts |

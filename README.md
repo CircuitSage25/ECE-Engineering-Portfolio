@@ -2,9 +2,19 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-**10 of 50 projects published** · Verilog RTL and hardware protocols
+**15 of 50 projects published** · Verilog RTL, hardware protocols and SystemVerilog verification
 
-[**RTL and protocol results**](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+[**SystemVerilog results**](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+
+## SystemVerilog verification
+
+| Lab | Verification evidence |
+|---|---|
+| [11 · Packet decoder](https://github.com/CircuitSage25/SystemVerilog-Fundamentals) | [65,536 words, then 131,072 netlist inputs](SYSTEMVERILOG_RESULTS.md#lab-11) |
+| [12 · Register bank](https://github.com/CircuitSage25/SystemVerilog-OOP-Lab) | [128 masked writes and 264 reads](SYSTEMVERILOG_RESULTS.md#lab-12) |
+| [13 · Protocol assertions](https://github.com/CircuitSage25/SystemVerilog-Assertions) | [259 accepts, 258 retirements and one cancellation](SYSTEMVERILOG_RESULTS.md#lab-13) |
+| [14 · Constrained ALU](https://github.com/CircuitSage25/Constrained-Random-Verification) | [576 directed and 512 constrained cases per run](SYSTEMVERILOG_RESULTS.md#lab-14) |
+| [15 · FIFO coverage](https://github.com/CircuitSage25/Functional-Coverage-Lab) | [20 of 20 command × depth bins and 12 ordered reads](SYSTEMVERILOG_RESULTS.md#lab-15) |
 
 ## RTL design and hardware protocols
 
@@ -30,7 +40,9 @@ Each design includes a standalone Verilog-2005 test and a SystemVerilog regressi
 
 ## How the results were checked
 
-The ten projects have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DIGITAL_LOGIC_RESULTS.md) and [RTL and protocol](RTL_PROTOCOL_RESULTS.md) reports for the test conditions and limits.
+The [five SystemVerilog labs](SYSTEMVERILOG_RESULTS.md) combine reference models, protocol checks and nine negative tests. Each includes a simulation screenshot and generic synthesis results for its hardware module.
+
+The ten Verilog projects have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DIGITAL_LOGIC_RESULTS.md) and [RTL and protocol](RTL_PROTOCOL_RESULTS.md) reports for the test conditions and limits.
 
 ```mermaid
 flowchart TD

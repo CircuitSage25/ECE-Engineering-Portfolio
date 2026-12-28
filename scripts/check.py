@@ -38,3 +38,17 @@ print("PASS RTL and protocol repository, revision, run and screenshot references
 
 # Keep the schedule in the roadmap, including when linking to reports.
 assert not re.search(r'(?i)(?<![a-z])days?[ _-]*\d', Path('README.md').read_text()), 'README contains a schedule label'
+
+sv_report = Path('SYSTEMVERILOG_RESULTS.md').read_text()
+sv = json.loads(Path('evidence/systemverilog.json').read_text())
+assert set(sv) == {str(i) for i in range(11, 16)}
+for number in range(11, 16):
+    item = sv[str(number)]
+    row = rows[number - 1]
+    repo = row[10].strip()
+    assert row[2].strip() == item['repository'] and row[11].strip() == 'PUBLISHED'
+    assert f'{repo}/blob/{item["commit"]}/tb/bench.sv' in sv_report
+    assert f'{repo}/actions/runs/{item["run"]}' in sv_report
+    assert f'<a name="lab-{number}"></a>' in sv_report
+    assert f'(evidence/{number}.png)' in sv_report
+print('PASS five SystemVerilog revisions, runs, screenshots and tracker entries')
