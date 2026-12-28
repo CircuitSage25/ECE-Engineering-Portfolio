@@ -9,6 +9,10 @@
 
 ## Verification results
 
+[Revisions and CI runs](VERIFICATION.md) · [Tested commits](evidence/digital_logic.json)
+
+The five waveform comparisons check 39 outputs against their synthesized counterparts. Each test also records its injected fault diagnostics in `build/faults.txt`.
+
 Each suite runs against the Verilog source using **Icarus Verilog 12.0** and **Verilator 5.032**, then against a flattened **Yosys 0.52** generic netlist using Icarus. Each of the three runs must pass the testbench assertions. Counts below are per execution. Three intentionally faulty copies per project were also tested. All 15 faults were detected.
 
 | Repository | GitHub | Implementation | Verification | Tests | Result | Limit | Next experiment |

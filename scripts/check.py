@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import json
+from check_evidence import projects
 
 for item in ('LICENSE', 'README.md', '.github/metadata.txt', '.gitignore'):
     assert Path(item).stat().st_size, item
@@ -52,3 +53,17 @@ for number in range(11, 16):
     assert f'<a name="lab-{number}"></a>' in sv_report
     assert f'(evidence/{number}.png)' in sv_report
 print('PASS five SystemVerilog revisions, runs, screenshots and tracker entries')
+
+
+record = Path("VERIFICATION.md").read_text()
+for number, item in projects().items():
+    row = rows[number-1]
+    name, sha = item["repository"], item["commit"]
+    assert row[2].strip() == name and row[11].strip() == "PUBLISHED"
+    url = f"https://github.com/CircuitSage25/{name}"
+    assert row[10].strip() == url and re.fullmatch(r"[0-9a-f]{40}", sha)
+    assert f'{url}/actions/runs/{item["run"]}' in record
+    assert f"{url}/tree/{sha}" in record
+    for file in ["summary", "synthesis"]:
+        assert f"{url}/blob/{sha}/results/{file}.txt" in record
+print("PASS verification record matches all fifteen published revisions")

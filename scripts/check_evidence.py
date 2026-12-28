@@ -1,0 +1,74 @@
+"""Compare gallery files and simulation logs with the exact published revisions.
+
+Use sibling Git checkouts by default. With --fetch, download each pinned Git
+tree into a temporary directory. No project code is executed by this check.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+GALLERY = ROOT / "evidence"
+
+
+def projects():
+    combined = {}
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog")):
+        rows = json.loads((GALLERY / (filename + ".json")).read_text())
+        if set(rows) != {str(i) for i in range(start, start + 5)}:
+            raise ValueError(filename + " has incorrect project numbers")
+        combined.update({int(k): row for k, row in rows.items()})
+    return combined
+
+
+def check(item, base, fetch):
+    number, entry = item
+    name, revision = entry["repository"], entry["commit"]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]+", name) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Invalid project name or revision")
+    folder = base / name
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=folder, timeout=120)
+
+    if fetch:
+        folder.mkdir()
+        git("init", "--bare", "-q")
+        git("fetch", "-q", "--depth=1", f"https://github.com/CircuitSage25/{name}.git", revision)
+
+    def result(file):
+        return git("show", f"{revision}:results/{file}")
+
+    screenshots = {"simulation.png": f"{number:02}.png"}
+    if number == 8:
+        screenshots.update({"i2c.png": "08-i2c.png", "read.png": "08-read.png"})
+    for source, target in screenshots.items():
+        if result(source) != (GALLERY / target).read_bytes():
+            raise ValueError(f"Screenshot differs: {name}/{source}")
+    log = result("summary.txt").decode().splitlines()
+    passed = [line for line in log if line.startswith("PASS ")]
+    if len(passed) != (3 if number <= 10 else 1) or len(set(passed)) != 1:
+        raise ValueError(f"Unexpected simulation summary in {name}")
+    if 6 <= number <= 10 and not result("verilog.txt").decode().splitlines()[-1].startswith("PASS "):
+        raise ValueError(f"Missing standalone Verilog result in {name}")
+    faults = result("faults.txt").decode().splitlines() if number <= 10 else log
+    expected = 3 if number <= 10 else (5 if number == 13 else 1)
+    if sum(line.startswith("DETECTED ") for line in faults) != expected:
+        raise ValueError(f"Unexpected negative test count in {name}")
+    if not result("synthesis.txt").strip():
+        raise ValueError(f"Missing synthesis report in {name}")
+    return f"PASS {number:02} {name} {revision[:7]} | screenshots={len(screenshots)} | negative tests={expected}"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch", action="store_true", help="fetch the pinned commits from GitHub")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(3) as pool:
+        base = Path(tmp) if args.fetch else ROOT.parent
+        for line in pool.map(lambda item: check(item, base, args.fetch), sorted(projects().items())):
+            print(line, flush=True)

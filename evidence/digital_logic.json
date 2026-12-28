@@ -1,0 +1,27 @@
+{
+  "1": {
+    "repository": "Verilog-Digital-Logic-Library",
+    "commit": "b1cf6ade82ddf4147ce6f16effd14a63701c475a",
+    "run": 52228261868
+  },
+  "2": {
+    "repository": "Verilog-Arithmetic-Circuits",
+    "commit": "27c7cd0e6895faab7d6b56932ecd72f8fa686dc8",
+    "run": 52228366121
+  },
+  "3": {
+    "repository": "Verilog-Sequential-Circuits",
+    "commit": "421d007999290ecf6686b47d8139995bd77444af",
+    "run": 52228504279
+  },
+  "4": {
+    "repository": "HDLBits-Verilog-Solutions",
+    "commit": "0233f2afa8591e48377c16cb6f8bbb121e77a4df",
+    "run": 52228348542
+  },
+  "5": {
+    "repository": "FSM-Design-Collection",
+    "commit": "7bb83f3306be7f1ffb9da0abc0978b0f471821fe",
+    "run": 52228264114
+  }
+}
