@@ -46,6 +46,20 @@ def check(item, base, fetch):
     screenshots = {"simulation.png": f"{number:02}.png"}
     if number == 8:
         screenshots.update({"i2c.png": "08-i2c.png", "read.png": "08-read.png"})
+    readme = git("show", f"{revision}:README.md").decode()
+    required, separator, observed = readme.partition("## Simulation Results (Observed)")
+    if not separator or "## Simulation Results (Required)" not in required:
+        raise ValueError(f"Missing simulation sections in {name}")
+    required = required.split("## Simulation Results (Required)", 1)[1]
+    if not result("gtkwave.rc").strip():
+        raise ValueError(f"Missing viewer settings in {name}")
+    for source, target in list(screenshots.items()):
+        stem = "gtkwave" if source == "simulation.png" else "gtkwave-" + Path(source).stem
+        if f"](results/{source})" not in required or f"](results/{stem}.png)" not in observed:
+            raise ValueError(f"Missing waveform pair in {name}/{source}")
+        if b"[timestart]" not in result(stem + ".gtkw") or f"results/{stem}.gtkw" not in observed:
+            raise ValueError(f"Missing GTKWave layout in {name}/{stem}")
+        screenshots[stem + ".png"] = "native/" + target
     for source, target in screenshots.items():
         if result(source) != (GALLERY / target).read_bytes():
             raise ValueError(f"Screenshot differs: {name}/{source}")

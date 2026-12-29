@@ -67,3 +67,12 @@ for number, item in projects().items():
     for file in ["summary", "synthesis"]:
         assert f"{url}/blob/{sha}/results/{file}.txt" in record
 print("PASS verification record matches all fifteen published revisions")
+
+for filename in ["DIGITAL_LOGIC_RESULTS.md", "RTL_PROTOCOL_RESULTS.md", "SYSTEMVERILOG_RESULTS.md"]:
+    report = Path(filename).read_text()
+    references = re.findall(r"\(evidence/([0-9-]+[a-z0-9]*\.png)\)", report)
+    captures = re.findall(r"\(evidence/native/([0-9-]+[a-z0-9]*\.png)\)", report)
+    assert references == captures and len(captures) == (7 if filename.startswith("RTL") else 5), filename
+    assert report.count("Simulation Results (Required)") == 5, filename
+    assert report.count("Simulation Results (Observed)") == 5, filename
+print("PASS 17 matched reference and GTKWave image pairs")
