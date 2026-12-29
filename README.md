@@ -2,11 +2,21 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-**15 of 50 projects published** · Verilog RTL, hardware protocols and SystemVerilog verification
+**20 of 50 projects published** · Verilog RTL, SystemVerilog, UVM and CMOS simulation
 
 [**Verification record**](VERIFICATION.md) · [SystemVerilog results](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
 
-Each project pairs **Simulation Results (Required)** with **Simulation Results (Observed)**. Compare the annotated reference with the native GTKWave capture at the marked time. [See the 32-bit ALU example](RTL_PROTOCOL_RESULTS.md#project-6).
+## Design verification and CMOS
+
+[View the five simulations](VERIFICATION_AND_CMOS_RESULTS.md). Each project pairs **Simulation Results (Required)** with **Simulation Results (Observed)** so you can compare the expected behavior with a native GTKWave or ngspice capture.
+
+| Project | What I checked |
+|---|---|
+| [16 · Dual-port RAM](https://github.com/CircuitSage25/Dual-Port-RAM-Verification) | [2,304 command and address cases, 17 write collisions and all 18 bins](VERIFICATION_AND_CMOS_RESULTS.md#project-16) |
+| [17 · UVM adder](https://github.com/CircuitSage25/UVM-Verification-Lab) | [65,536 unique operand pairs, four directed cases and an injected bad response](VERIFICATION_AND_CMOS_RESULTS.md#project-17) |
+| [18 · AXI4-Lite verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) | [642 writes, 1,284 reads and all 96 combinations of channel order, strobes and stalls](VERIFICATION_AND_CMOS_RESULTS.md#project-18) |
+| [19 · CMOS inverter](https://github.com/CircuitSage25/CMOS-Circuit-Simulation) | [0.9000 V switching point and 0.6655 V noise margins in a 1.8 V Level 1 model](VERIFICATION_AND_CMOS_RESULTS.md#project-19) |
+| [20 · Low-power multiplier](https://github.com/CircuitSage25/Low-Power-RTL-Design) | [69.8% fewer sampled product bit flips at 25% enable duty across 4,096 inputs](VERIFICATION_AND_CMOS_RESULTS.md#project-20) |
 
 ## SystemVerilog verification
 
@@ -44,7 +54,7 @@ Each design includes a standalone Verilog-2005 test and a SystemVerilog regressi
 
 The [five SystemVerilog labs](SYSTEMVERILOG_RESULTS.md) combine reference models, protocol checks and nine negative tests. Each includes both waveform views and generic synthesis results for its hardware module.
 
-The ten Verilog projects compare 78 output signals across their RTL and generic netlists. They have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DIGITAL_LOGIC_RESULTS.md) and [RTL and protocol](RTL_PROTOCOL_RESULTS.md) reports for the test conditions and limits.
+The first ten Verilog projects compare 78 output signals across their RTL and generic netlists. They have **40 passing simulation runs** across RTL and generic netlists. Each project also rejected three deliberately faulty implementations. See the [digital logic](DIGITAL_LOGIC_RESULTS.md) and [RTL and protocol](RTL_PROTOCOL_RESULTS.md) reports for the test conditions and limits.
 
 ```mermaid
 flowchart TD
@@ -71,7 +81,7 @@ The script fetches the [tested revisions](evidence/rtl_revisions.json), runs the
 
 Run `python3 scripts/check.py` with Python 3.10+ to check local links, project numbering and roadmap coverage. Update the [tracker](PROJECT_TRACKER.md) after a project passes its checks and the remote commit is confirmed.
 
-The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) is the first completed pin candidate. Future candidates include the RISC-V pipeline, UVM lab, OpenLane flow, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
+The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) and [UVM lab](https://github.com/CircuitSage25/UVM-Verification-Lab) are ready to pin. Future candidates include the RISC-V pipeline, OpenLane flow, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
 
 [Contribution guide](CONTRIBUTING.md) · [Project outline](templates/PROJECT.md)
 

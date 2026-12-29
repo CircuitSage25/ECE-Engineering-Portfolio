@@ -18,5 +18,10 @@ Explain the design choice, show a failure case and name the limit of the evidenc
 | [How do you release reset with a stopped clock?](RTL_PROTOCOL_RESULTS.md#project-9) | Assert both domains asynchronously. Each local synchronizer waits for its own clock before releasing the pointer and flag logic. |
 | [Why check the assertion checker?](SYSTEMVERILOG_RESULTS.md#lab-13) | Inject one violation at a time and require its own error signature. |
 | [What does complete coverage miss?](SYSTEMVERILOG_RESULTS.md#lab-15) | A FIFO can visit every bin and still return the wrong byte. Check it against a reference queue. |
+| [Why use nonblocking assignments?](VERIFICATION_AND_CMOS_RESULTS.md#project-16) | They let both reads sample the pre-write state, independent of the order of the statements. |
+| [Why sample the interface instead of sending the sequence item directly to the scoreboard?](VERIFICATION_AND_CMOS_RESULTS.md#project-17) | An item describes intent. Sampling pins also exposes a driver that presents the wrong values. The coverage bitmap detects missing operand pairs even if the transaction total is correct. |
+| [Can W precede AW?](VERIFICATION_AND_CMOS_RESULTS.md#project-18) | Yes. The target buffers the accepted data and its strobes until the address arrives. |
+| [Why define logic thresholds at slope −1?](VERIFICATION_AND_CMOS_RESULTS.md#project-19) | The magnitude of the voltage gain crosses unity at those points. Small disturbances outside the transition region are attenuated. |
+| [Why compare the always-enabled case?](VERIFICATION_AND_CMOS_RESULTS.md#project-20) | With isolation inactive, both product buses must have identical transitions. This checks that the input streams align. |
 
 For future work, bring an actual artifact such as a timing report, BER plot or interrupt trace. Separate model assumptions, simulation evidence and lab measurements.

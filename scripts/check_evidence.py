@@ -17,7 +17,7 @@ GALLERY = ROOT / "evidence"
 
 def projects():
     combined = {}
-    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog")):
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos")):
         rows = json.loads((GALLERY / (filename + ".json")).read_text())
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
@@ -51,6 +51,16 @@ def check(item, base, fetch):
     if not separator or "## Simulation Results (Required)" not in required:
         raise ValueError(f"Missing simulation sections in {name}")
     required = required.split("## Simulation Results (Required)", 1)[1]
+    if number == 19:
+        expected = {"simulation.png": "19.png", "dc.png": "native/19-dc.png",
+                    "tran.png": "native/19-tran.png"}
+        for source, target in expected.items():
+            section = required if source == "simulation.png" else observed
+            if f"](results/{source})" not in section or result(source) != (GALLERY / target).read_bytes():
+                raise ValueError(f"Missing or different analog image in {name}/{source}")
+        if b"PASS CMOS " not in result("summary.txt") or not git("show", f"{revision}:spice/inverter.cir"):
+            raise ValueError("Incomplete inverter measurements")
+        return f"PASS 19 {name} {revision[:7]} | images=3 | DC and transient"
     if not result("gtkwave.rc").strip():
         raise ValueError(f"Missing viewer settings in {name}")
     for source, target in list(screenshots.items()):

@@ -64,9 +64,9 @@ for number, item in projects().items():
     assert row[10].strip() == url and re.fullmatch(r"[0-9a-f]{40}", sha)
     assert f'{url}/actions/runs/{item["run"]}' in record
     assert f"{url}/tree/{sha}" in record
-    for file in ["summary", "synthesis"]:
+    for file in (["summary"] if number == 19 else ["summary", "synthesis"]):
         assert f"{url}/blob/{sha}/results/{file}.txt" in record
-print("PASS verification record matches all fifteen published revisions")
+print("PASS verification record matches all twenty published revisions")
 
 for filename in ["DIGITAL_LOGIC_RESULTS.md", "RTL_PROTOCOL_RESULTS.md", "SYSTEMVERILOG_RESULTS.md"]:
     report = Path(filename).read_text()
@@ -76,3 +76,18 @@ for filename in ["DIGITAL_LOGIC_RESULTS.md", "RTL_PROTOCOL_RESULTS.md", "SYSTEMV
     assert report.count("Simulation Results (Required)") == 5, filename
     assert report.count("Simulation Results (Observed)") == 5, filename
 print("PASS 17 matched reference and GTKWave image pairs")
+
+report = Path("VERIFICATION_AND_CMOS_RESULTS.md").read_text()
+for number in range(16, 21):
+    item = projects()[number]
+    section = report.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
+    required, observed = section.split("### Simulation Results (Observed)")
+    assert "### Simulation Results (Required)" in required
+    assert f"(evidence/{number}.png)" in required
+    captures = ["19-dc", "19-tran"] if number == 19 else [str(number)]
+    for capture in captures:
+        assert f"(evidence/native/{capture}.png)" in observed
+    url = "https://github.com/CircuitSage25/" + item["repository"]
+    assert f'{url}/tree/{item["commit"]}' in section
+    assert f'{url}/actions/runs/{item["run"]}' in section
+print("PASS five verification and CMOS projects with six native screenshots")
