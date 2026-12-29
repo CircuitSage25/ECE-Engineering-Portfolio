@@ -43,6 +43,11 @@ def check(item, base, fetch):
     def result(file):
         return git("show", f"{revision}:results/{file}")
 
+    if 16 <= number <= 20:
+        gallery = (ROOT / "VERIFICATION_AND_CMOS_RESULTS.md").read_text()
+        section = gallery.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
+        if result("summary.txt").decode().strip() not in section:
+            raise ValueError(f"Published measurements differ from the gallery for {name}")
     screenshots = {"simulation.png": f"{number:02}.png"}
     if number == 8:
         screenshots.update({"i2c.png": "08-i2c.png", "read.png": "08-read.png"})
@@ -80,7 +85,7 @@ def check(item, base, fetch):
     if 6 <= number <= 10 and not result("verilog.txt").decode().splitlines()[-1].startswith("PASS "):
         raise ValueError(f"Missing standalone Verilog result in {name}")
     faults = result("faults.txt").decode().splitlines() if number <= 10 else log
-    expected = 3 if number <= 10 else (5 if number == 13 else 1)
+    expected = 3 if number <= 10 else {13: 5, 18: 2}.get(number, 1)
     if sum(line.startswith("DETECTED ") for line in faults) != expected:
         raise ValueError(f"Unexpected negative test count in {name}")
     if not result("synthesis.txt").strip():

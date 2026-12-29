@@ -14,7 +14,7 @@
 |---|---|
 | [16 · Dual-port RAM](https://github.com/CircuitSage25/Dual-Port-RAM-Verification) | [2,304 command and address cases, 17 write collisions and all 18 bins](VERIFICATION_AND_CMOS_RESULTS.md#project-16) |
 | [17 · UVM adder](https://github.com/CircuitSage25/UVM-Verification-Lab) | [65,536 unique operand pairs, four directed cases and an injected bad response](VERIFICATION_AND_CMOS_RESULTS.md#project-17) |
-| [18 · AXI4-Lite verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) | [642 writes, 1,284 reads and all 96 combinations of channel order, strobes and stalls](VERIFICATION_AND_CMOS_RESULTS.md#project-18) |
+| [18 · AXI4-Lite verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) | [644 writes, 1,287 reads and all 96 combinations of channel order, strobes and stalls](VERIFICATION_AND_CMOS_RESULTS.md#project-18) |
 | [19 · CMOS inverter](https://github.com/CircuitSage25/CMOS-Circuit-Simulation) | [0.9000 V switching point and 0.6655 V noise margins in a 1.8 V Level 1 model](VERIFICATION_AND_CMOS_RESULTS.md#project-19) |
 | [20 · Low-power multiplier](https://github.com/CircuitSage25/Low-Power-RTL-Design) | [69.8% fewer sampled product bit flips at 25% enable duty across 4,096 inputs](VERIFICATION_AND_CMOS_RESULTS.md#project-20) |
 

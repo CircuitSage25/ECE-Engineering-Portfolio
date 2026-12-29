@@ -30,7 +30,7 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 16. [Dual-Port-RAM-Verification](https://github.com/CircuitSage25/Dual-Port-RAM-Verification) — Compare collision behavior with FPGA RAM primitives.
 17. [UVM-Verification-Lab](https://github.com/CircuitSage25/UVM-Verification-Lab) — Add randomized idle gaps and queued prediction.
-18. [AXI4-Lite-Protocol-Verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) — Drive blocked requests and cover master-side stalls.
+18. [AXI4-Lite-Protocol-Verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) — Randomize independent ready patterns and response latency.
 19. [CMOS-Circuit-Simulation](https://github.com/CircuitSage25/CMOS-Circuit-Simulation) — Sweep process and temperature corners with a PDK.
 20. [Low-Power-RTL-Design](https://github.com/CircuitSage25/Low-Power-RTL-Design) — Measure mapped activity and power with cell data.
 

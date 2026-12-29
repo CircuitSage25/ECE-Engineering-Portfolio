@@ -29,6 +29,6 @@ Run `python3 scripts/simulator.py --version` to confirm the compiler. The launch
 
 ## Design verification and CMOS
 
-For the [four digital projects and inverter](VERIFICATION_AND_CMOS_RESULTS.md), run `make verify` from each project root. The digital labs use the same pinned Verilator wheel and run Yosys on the DUT. Install Icarus for the RAM and low-power comparisons. The UVM Makefile fetches a specific UVM 2020.3.1 commit into the build directory. The inverter uses Python 3 and ngspice. Open its native plots with `ngspice -n -i spice/dc.cir` and `ngspice -n -i spice/view.cir`.
+For the [four digital projects and inverter](VERIFICATION_AND_CMOS_RESULTS.md), run `make verify` from each project root. The digital labs use the same pinned Verilator wheel and run Yosys on the DUT. Install Icarus for the RAM and low-power comparisons and the UVM adder replay. The UVM Makefile fetches a specific UVM 2020.3.1 commit into the build directory. The inverter uses Python 3 and ngspice. Open its native plots with `ngspice -n -i spice/dc.cir` and `ngspice -n -i spice/view.cir`.
 
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.
