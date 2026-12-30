@@ -11,8 +11,8 @@
   },
   "23": {
     "repository": "Static-Timing-Analysis-Lab",
-    "commit": "a5f490f39bf5b85c6afff5f4144143aae772b744",
-    "run": 52686262080
+    "commit": "3cbfe54a43efb7986c9d79ed644ff91e7ee5a632",
+    "run": 52694714636
   },
   "24": {
     "repository": "RISC-V-Single-Cycle-Processor",
