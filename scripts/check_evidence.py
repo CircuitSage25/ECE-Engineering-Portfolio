@@ -17,7 +17,7 @@ GALLERY = ROOT / "evidence"
 
 def projects():
     combined = {}
-    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos")):
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture")):
         rows = json.loads((GALLERY / (filename + ".json")).read_text())
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
@@ -56,6 +56,37 @@ def check(item, base, fetch):
     if not separator or "## Simulation Results (Required)" not in required:
         raise ValueError(f"Missing simulation sections in {name}")
     required = required.split("## Simulation Results (Required)", 1)[1]
+    if 21 <= number <= 25:
+        for file, target, section in (
+            ("simulation.png", f"{number}.png", required),
+            ("gtkwave.png", f"native/{number}.png", observed),
+        ):
+            if f"](results/{file})" not in section or result(file) != (GALLERY/target).read_bytes():
+                raise ValueError(f"Gallery mismatch in {name}/{file}")
+        log = result("summary.txt").decode()
+        gallery = (ROOT/"VLSI_AND_ARCHITECTURE_RESULTS.md").read_text()
+        if log.strip() not in gallery:
+            raise ValueError(f"Summary mismatch in {name}")
+        if number == 21:
+            assert log.count("PASS W=") == 6
+            assert result("area.txt").count(b"Chip area") == 6
+        elif number == 22:
+            assert "PASS 540 cycles" in log
+            assert result("layout.png") == (GALLERY/"layout/22.png").read_bytes()
+            for field in ("tritonRoute_violations","Magic_violations","lvs_total_errors"):
+                assert f"{field} = 0" in result("metrics.txt").decode().splitlines()
+            assert result("timing.rpt").count(b"worst slack") == 2
+        elif number == 23:
+            assert "PASS nominal setup and hold" in log
+            assert b"VIOLATED" in result("stress.rpt")
+            assert result("nominal.rpt").count(b"slack (MET)") == 4
+        else:
+            stalls = 0 if number == 24 else 5
+            assert log.count(f"retired=814 stores=99 stalls={stalls} redirects=13") == 15
+            assert "DETECTED changed register value" in log
+            assert b"Number of cells" in result("synthesis.txt")
+            assert b"cycle pc write" in result("retirement.txt")
+        return f"PASS {number} {name} {revision[:7]} | waveforms and reports"
     if number == 19:
         expected = {"simulation.png": "19.png", "dc.png": "native/19-dc.png",
                     "tran.png": "native/19-tran.png"}

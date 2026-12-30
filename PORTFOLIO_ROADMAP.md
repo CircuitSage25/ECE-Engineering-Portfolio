@@ -36,11 +36,11 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 5 · VLSI and computer architecture
 
-21. `RTL-Synthesis-Laboratory` — Record mapped cells.
-22. `RTL-to-GDSII-OpenLane` — Report PDK version and DRC.
-23. `Static-Timing-Analysis-Lab` — Check setup and hold slack.
-24. `RISC-V-Single-Cycle-Processor` — Document opcode subset and test traces.
-25. `RISC-V-Pipelined-Processor` — Check stalls, bypasses and flushes.
+21. [RTL-Synthesis-Laboratory](https://github.com/CircuitSage25/RTL-Synthesis-Laboratory) — Measure delay at fixed load and slew.
+22. [RTL-to-GDSII-OpenLane](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane) — Compare die sizes and placement utilization.
+23. [Static-Timing-Analysis-Lab](https://github.com/CircuitSage25/Static-Timing-Analysis-Lab) — Repeat timing with extracted parasitics.
+24. [RISC-V-Single-Cycle-Processor](https://github.com/CircuitSage25/RISC-V-Single-Cycle-Processor) — Add byte and halfword accesses.
+25. [RISC-V-Pipelined-Processor](https://github.com/CircuitSage25/RISC-V-Pipelined-Processor) — Add memory backpressure during redirects.
 
 <a name="fpga"></a>
 

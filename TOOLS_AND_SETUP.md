@@ -31,4 +31,12 @@ Run `python3 scripts/simulator.py --version` to confirm the compiler. The launch
 
 For the [four digital projects and inverter](VERIFICATION_AND_CMOS_RESULTS.md), run `make verify` from each project root. The digital labs use the same pinned Verilator wheel and run Yosys on the DUT. Install Icarus for the RAM and low-power comparisons and the UVM adder replay. The UVM Makefile fetches a specific UVM 2020.3.1 commit into the build directory. The inverter uses Python 3 and ngspice. Open its native plots with `ngspice -n -i spice/dc.cir` and `ngspice -n -i spice/view.cir`.
 
+## Synthesis, physical design and processor verification
+
+All five [labs](VLSI_AND_ARCHITECTURE_RESULTS.md) use Icarus 12.0 and Yosys 0.33. Run `make verify` and then `make evidence` for the annotated plot and native GTKWave view. See each README for installation commands.
+
+- **Adders and timing** use the pinned Nangate45 typical Liberty library. The timing container provides OpenSTA 2.0.17.
+- **SKY130** uses OpenLane 2023.11.03 with open_pdks revision `dd7771c384ed36b91a25e9f8b314355fc26561be`. With Docker running, use `make setup` and `make layout` to generate GDSII and layout reports.
+- **Processors** use GNU RISC-V binutils to assemble RV32I programs. Python builds an independent trace for comparison with Icarus, Verilator 5.020 and the generic netlist.
+
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

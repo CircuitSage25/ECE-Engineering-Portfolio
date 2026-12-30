@@ -25,3 +25,15 @@ Explain the design choice, show a failure case and name the limit of the evidenc
 | [Why compare the always-enabled case?](VERIFICATION_AND_CMOS_RESULTS.md#project-20) | With isolation inactive, both product buses must have identical transitions. This checks that the input streams align. |
 
 For future work, bring an actual artifact such as a timing report, BER plot or interrupt trace. Separate model assumptions, simulation evidence and lab measurements.
+
+## VLSI and computer architecture
+
+**How can a design with more cells use less area?** Each library cell has its own area. A mapping with many small gates can occupy less space than one with fewer large gates.
+
+**Why run both DRC and LVS?** DRC tests geometry against layout rules. LVS compares extracted connectivity against the circuit and can catch a legal wire that connects the wrong nodes.
+
+**Why did shortening the period leave hold unchanged?** For a same-edge hold check the launch and capture event are the same edge. Setup uses the following capture edge and loses exactly the period reduction.
+
+**What limits the clock period?** The longest combinational path between registers sets the minimum period. A load can cross both memories in this design.
+
+**Why does a load need a bubble when an ADD does not?** An ADD result is available from the previous execute stage. Load data becomes available only after the memory stage, so the dependent execute slot must wait.

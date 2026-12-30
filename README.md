@@ -2,9 +2,21 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-**20 of 50 projects published** · Verilog RTL, SystemVerilog, UVM and CMOS simulation
+Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V
 
 [**Verification record**](VERIFICATION.md) · [SystemVerilog results](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+
+## VLSI and computer architecture
+
+[View waveforms, layout and test logs](VLSI_AND_ARCHITECTURE_RESULTS.md)
+
+| Project | What I checked |
+|---|---|
+| [21 · RTL synthesis](https://github.com/CircuitSage25/RTL-Synthesis-Laboratory) | [Three widths mapped to Nangate45 and replayed against unsigned addition](VLSI_AND_ARCHITECTURE_RESULTS.md#project-21) |
+| [22 · RTL to GDSII](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane) | [SKY130 GDS with zero Magic DRC violations and zero LVS errors](VLSI_AND_ARCHITECTURE_RESULTS.md#project-22) |
+| [23 · Static timing analysis](https://github.com/CircuitSage25/Static-Timing-Analysis-Lab) | [Positive nominal timing slack and a controlled setup violation](VLSI_AND_ARCHITECTURE_RESULTS.md#project-23) |
+| [24 · Single-cycle RISC-V](https://github.com/CircuitSage25/RISC-V-Single-Cycle-Processor) | [31 operations, 814 retirements and 99 stores](VLSI_AND_ARCHITECTURE_RESULTS.md#project-24) |
+| [25 · Pipelined RISC-V](https://github.com/CircuitSage25/RISC-V-Pipelined-Processor) | [Five load stalls, 13 redirects and two younger slots flushed on a taken branch](VLSI_AND_ARCHITECTURE_RESULTS.md#project-25) |
 
 ## Design verification and CMOS
 
@@ -81,7 +93,7 @@ The script fetches the [tested revisions](evidence/rtl_revisions.json), runs the
 
 Run `python3 scripts/check.py` with Python 3.10+ to check local links, project numbering and roadmap coverage. Update the [tracker](PROJECT_TRACKER.md) after a project passes its checks and the remote commit is confirmed.
 
-The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) and [UVM lab](https://github.com/CircuitSage25/UVM-Verification-Lab) are ready to pin. Future candidates include the RISC-V pipeline, OpenLane flow, FIR accelerator and OFDM system. Select completed projects under **GitHub profile → Customize your pins**.
+The [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) and [UVM lab](https://github.com/CircuitSage25/UVM-Verification-Lab) are ready to pin. Two more candidates are the [RISC-V pipeline](https://github.com/CircuitSage25/RISC-V-Pipelined-Processor) and [OpenLane flow](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane). Select completed projects under **GitHub profile → Customize your pins**.
 
 [Contribution guide](CONTRIBUTING.md) · [Project outline](templates/PROJECT.md)
 

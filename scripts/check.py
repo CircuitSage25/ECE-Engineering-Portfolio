@@ -64,9 +64,9 @@ for number, item in projects().items():
     assert row[10].strip() == url and re.fullmatch(r"[0-9a-f]{40}", sha)
     assert f'{url}/actions/runs/{item["run"]}' in record
     assert f"{url}/tree/{sha}" in record
-    for file in (["summary"] if number == 19 else ["summary", "synthesis"]):
+    for file in (["summary"] if number in (19, 21, 22, 23) else ["summary", "synthesis"]):
         assert f"{url}/blob/{sha}/results/{file}.txt" in record
-print("PASS verification record matches all twenty published revisions")
+print("PASS verification record matches all 25 published revisions")
 
 for filename in ["DIGITAL_LOGIC_RESULTS.md", "RTL_PROTOCOL_RESULTS.md", "SYSTEMVERILOG_RESULTS.md"]:
     report = Path(filename).read_text()
@@ -91,3 +91,14 @@ for number in range(16, 21):
     assert f'{url}/tree/{item["commit"]}' in section
     assert f'{url}/actions/runs/{item["run"]}' in section
 print("PASS five verification and CMOS projects with six native screenshots")
+
+vlsi = Path("VLSI_AND_ARCHITECTURE_RESULTS.md").read_text()
+for n in range(21, 26):
+    section = vlsi.split(f'<a name="project-{n}"></a>')[1].split('<a name=')[0]
+    expected, observed = section.split("### Simulation Results (Observed)")
+    assert "### Simulation Results (Required)" in expected
+    assert f"(evidence/{n}.png)" in expected and f"(evidence/native/{n}.png)" in observed
+    item = projects()[n]
+    assert item["commit"] in section and str(item["run"]) in section
+assert "(evidence/layout/22.png)" in vlsi
+print("PASS five VLSI and architecture entries with ten waveforms and one layout")

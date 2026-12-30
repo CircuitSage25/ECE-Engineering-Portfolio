@@ -1,6 +1,6 @@
 # Project tracker
 
-Local verification covers the tests in each README. Synthesis denotes generic logic only. A dash indicates no published URL or no applicable RTL flow. Difficulty is an estimate.
+Local verification covers the tests in each README. Synthesis denotes generic logic unless the project identifies a target library. A dash indicates no published URL or no applicable RTL flow. Difficulty is an estimate.
 
 | # | Phase | Repository | Domain | Level | Tools | Implementation | Verification | Synthesis | Docs | GitHub URL | Publication | Next improvement |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -24,11 +24,11 @@ Local verification covers the tests in each README. Synthesis denotes generic lo
 | 18 | 4 | AXI4-Lite-Protocol-Verification | AXI | Advanced | Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification | PUBLISHED | Randomize independent ready patterns and response latency |
 | 19 | 4 | CMOS-Circuit-Simulation | CMOS | Intermediate | ngspice 44.2 | IMPLEMENTED | VERIFIED | — | IMPLEMENTED | https://github.com/CircuitSage25/CMOS-Circuit-Simulation | PUBLISHED | Sweep process and temperature corners with a PDK |
 | 20 | 4 | Low-Power-RTL-Design | Low power | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/Low-Power-RTL-Design | PUBLISHED | Measure mapped activity and power with cell data |
-| 21 | 5 | RTL-Synthesis-Laboratory | Synthesis | Intermediate | Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Record mapped cells |
-| 22 | 5 | RTL-to-GDSII-OpenLane | Physical design | Advanced | OpenLane, OpenROAD, PDK | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Report PDK version and DRC |
-| 23 | 5 | Static-Timing-Analysis-Lab | Timing | Advanced | OpenSTA, Liberty | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Check setup and hold slack |
-| 24 | 5 | RISC-V-Single-Cycle-Processor | RV32I | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Document opcode subset and test traces |
-| 25 | 5 | RISC-V-Pipelined-Processor | Pipeline | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check stalls, bypasses and flushes |
+| 21 | 5 | RTL-Synthesis-Laboratory | Synthesis | Intermediate | Icarus, Yosys, Nangate45 | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/RTL-Synthesis-Laboratory | PUBLISHED | Measure delay at fixed load and slew |
+| 22 | 5 | RTL-to-GDSII-OpenLane | Physical design | Advanced | OpenLane, OpenROAD, SKY130 | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane | PUBLISHED | Compare die sizes and placement utilization |
+| 23 | 5 | Static-Timing-Analysis-Lab | Timing | Advanced | Yosys, OpenSTA, Liberty | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/Static-Timing-Analysis-Lab | PUBLISHED | Repeat timing with extracted parasitics |
+| 24 | 5 | RISC-V-Single-Cycle-Processor | RV32I | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/RISC-V-Single-Cycle-Processor | PUBLISHED | Add byte and halfword accesses |
+| 25 | 5 | RISC-V-Pipelined-Processor | Pipeline | Advanced | Icarus, Verilator, Yosys | IMPLEMENTED | VERIFIED | VERIFIED | IMPLEMENTED | https://github.com/CircuitSage25/RISC-V-Pipelined-Processor | PUBLISHED | Add memory backpressure during redirects |
 | 26 | 6 | Cache-Memory-Simulator | Architecture | Intermediate | Python, NumPy | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Compare LRU and FIFO |
 | 27 | 6 | Branch-Prediction-Architecture | Architecture | Intermediate | Python, NumPy | PLANNED | PLANNED | — | PLANNED | — | PLANNED | Measure predictor accuracy |
 | 28 | 6 | AES128-Hardware-Accelerator | Crypto RTL | Advanced | Icarus, Verilator, Yosys | PLANNED | PLANNED | PLANNED | PLANNED | — | PLANNED | Check standard AES known answers |
