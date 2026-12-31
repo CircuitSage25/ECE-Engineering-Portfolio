@@ -2,9 +2,21 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V
+Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPGA · Embedded C
 
 [**Verification record**](VERIFICATION.md) · [SystemVerilog results](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+
+## Computer architecture, FPGA and embedded C
+
+[Compare expected behavior with native waveforms](ARCHITECTURE_AND_FPGA_RESULTS.md). FPGA routing and AVR emulation are software results. Physical measurements remain open.
+
+| Project | What I checked |
+|---|---|
+| [26 · Cache replacement](https://github.com/CircuitSage25/Cache-Memory-Simulator) | [Three hits under LRU and two under FIFO on the policy trace](ARCHITECTURE_AND_FPGA_RESULTS.md#project-26) |
+| [27 · Branch prediction](https://github.com/CircuitSage25/Branch-Prediction-Architecture) | [Gshare predicted 1,021 of 1,024 alternating branches correctly](ARCHITECTURE_AND_FPGA_RESULTS.md#project-27) |
+| [28 · AES-128 core](https://github.com/CircuitSage25/AES128-Hardware-Accelerator) | [134 encryption results and reset at every round boundary](ARCHITECTURE_AND_FPGA_RESULTS.md#project-28) |
+| [29 · FPGA front panel](https://github.com/CircuitSage25/FPGA-Digital-System-Design) | [All 16 glyphs, 7 duty settings and a routed 12 MHz HX1K design](ARCHITECTURE_AND_FPGA_RESULTS.md#project-29) |
+| [30 · AVR interrupts](https://github.com/CircuitSage25/Embedded-C-Programming-Lab) | [10 external interrupts, 44 timer ticks and two qualified LED transitions](ARCHITECTURE_AND_FPGA_RESULTS.md#project-30) |
 
 ## VLSI and computer architecture
 

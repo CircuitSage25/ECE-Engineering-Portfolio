@@ -46,11 +46,11 @@ Each phase contains five independent projects. Start a new phase only on explici
 
 ## Day 6 · Computer architecture and FPGA
 
-26. `Cache-Memory-Simulator` — Compare LRU and FIFO.
-27. `Branch-Prediction-Architecture` — Measure predictor accuracy.
-28. `AES128-Hardware-Accelerator` — Check standard AES known answers.
-29. `FPGA-Digital-System-Design` — Distinguish simulation and board tests.
-30. `Embedded-C-Programming-Lab` — Check timer and GPIO interrupts.
+26. [Cache-Memory-Simulator](https://github.com/CircuitSage25/Cache-Memory-Simulator) — Model refill latency and stalls.
+27. [Branch-Prediction-Architecture](https://github.com/CircuitSage25/Branch-Prediction-Architecture) — Separate prediction and retirement.
+28. [AES128-Hardware-Accelerator](https://github.com/CircuitSage25/AES128-Hardware-Accelerator) — Add a ready/valid output wrapper.
+29. [FPGA-Digital-System-Design](https://github.com/CircuitSage25/FPGA-Digital-System-Design) — Validate on a specified board.
+30. [Embedded-C-Programming-Lab](https://github.com/CircuitSage25/Embedded-C-Programming-Lab) — Measure a physical switch and timer jitter.
 
 ## Day 7 · Embedded systems and microcontrollers
 

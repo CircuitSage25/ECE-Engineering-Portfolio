@@ -39,4 +39,12 @@ All five [labs](VLSI_AND_ARCHITECTURE_RESULTS.md) use Icarus 12.0 and Yosys 0.33
 - **SKY130** uses OpenLane 2023.11.03 with open_pdks revision `dd7771c384ed36b91a25e9f8b314355fc26561be`. With Docker running, use `make setup` and `make layout` to generate GDSII and layout reports.
 - **Processors** use GNU RISC-V binutils to assemble RV32I programs. Python builds an independent trace for comparison with Icarus, Verilator 5.020 and the generic netlist.
 
+## Architecture, FPGA and firmware
+
+[Results and waveforms](ARCHITECTURE_AND_FPGA_RESULTS.md) · Run `make check` in each project. Use `make required` to draw the expected trace and `make wave` to inspect the simulation in GTKWave.
+
+- The cache, predictor, AES and panel designs use Icarus Verilog, Verilator, Yosys and Python 3.12. The AES reference also uses OpenSSL.
+- For the panel, `make route` uses nextpnr-ice40 and IceStorm for HX1K TQ144 placement, routing and packing. Replace the package pin example with verified board constraints before programming hardware.
+- The embedded lab uses avr-gcc, avr-libc, a host C compiler and libsimavr. The harness loads an ATmega328P ELF and captures pin changes.
+
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

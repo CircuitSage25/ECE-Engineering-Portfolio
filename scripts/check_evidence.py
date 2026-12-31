@@ -17,7 +17,7 @@ GALLERY = ROOT / "evidence"
 
 def projects():
     combined = {}
-    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture")):
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture"), (26, "architecture_fpga")):
         rows = json.loads((GALLERY / (filename + ".json")).read_text())
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
@@ -56,6 +56,27 @@ def check(item, base, fetch):
     if not separator or "## Simulation Results (Required)" not in required:
         raise ValueError(f"Missing simulation sections in {name}")
     required = required.split("## Simulation Results (Required)", 1)[1]
+    if 26 <= number <= 30:
+        page = (ROOT / "ARCHITECTURE_AND_FPGA_RESULTS.md").read_text()
+        section = page.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
+        for file, target, text in (
+            ("simulation.png", f"{number}.png", required),
+            ("gtkwave.png", f"native/{number}.png", observed),
+        ):
+            if f"](results/{file})" not in text or result(file) != (GALLERY / target).read_bytes():
+                raise ValueError(f"Figure differs in {name}/{file}")
+        if b"[timestart]" not in result("view.gtkw") or not result("gtkwave.rc"):
+            raise ValueError(f"Incomplete GTKWave setup in {name}")
+        log = result("summary.txt").decode().strip()
+        assert log in section and log in readme
+        if number == 30:
+            assert "PASS 16 MHz ATmega328P" in log and "ticks 12 and 33" in log
+        else:
+            assert "PASS Icarus RTL, Verilator and synthesized netlist agree" in log
+            assert b"Number of cells" in result("synthesis.txt")
+            if number == 29:
+                assert b"PASS at 12.00 MHz" in result("route.txt")
+        return f"PASS {number} {name} {revision[:7]} | paired waveforms and verified log"
     if 21 <= number <= 25:
         for file, target, section in (
             ("simulation.png", f"{number}.png", required),

@@ -37,3 +37,15 @@ For future work, bring an actual artifact such as a timing report, BER plot or i
 **What limits the clock period?** The longest combinational path between registers sets the minimum period. A load can cross both memories in this design.
 
 **Why does a load need a bubble when an ADD does not?** An ADD result is available from the previous execute stage. Load data becomes available only after the memory stage, so the dependent execute slot must wait.
+
+## Computer architecture, FPGA and firmware
+
+**Why can LRU and FIFO disagree on the fifth access?** A hit changes recency without changing arrival order. The two policies evict different lines at the next conflict.
+
+**Why predict before updating?** Training with the current outcome would leak the answer and inflate measured accuracy.
+
+**Why does the AES core take eleven clocks per block?** The acceptance edge performs the initial key addition, followed by ten round clocks. The next block starts one edge after completion.
+
+**Does a passing clock constraint validate a board?** The routing tool estimates path delay. It does not check external wiring, display drivers or the real switch waveform.
+
+**Why toggle the LED only after five timer samples?** An interrupt indicates a change. Repeated sampling distinguishes a stable press from short contact bounce.

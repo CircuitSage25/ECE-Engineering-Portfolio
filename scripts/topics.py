@@ -65,6 +65,16 @@ TOPICS = {
         "verilog riscv rv32i single-cycle-processor cpu-design computer-architecture rtl-design iverilog verilator yosys",
     "RISC-V-Pipelined-Processor":
         "verilog riscv rv32i pipelining data-forwarding hazard-detection computer-architecture cpu-design rtl-design verilator",
+    "Cache-Memory-Simulator":
+        "verilog computer-architecture cache-memory cache-simulator lru fifo set-associative iverilog verilator yosys",
+    "Branch-Prediction-Architecture":
+        "verilog computer-architecture branch-prediction gshare cpu-design systemverilog iverilog verilator yosys",
+    "AES128-Hardware-Accelerator":
+        "verilog aes128 aes hardware-accelerator rtl-design encryption nist systemverilog openssl yosys",
+    "FPGA-Digital-System-Design":
+        "fpga verilog ice40 pwm seven-segment-display debouncing yosys nextpnr digital-design",
+    "Embedded-C-Programming-Lab":
+        "embedded-c atmega328p avr avr-gcc simavr interrupts gpio timers microcontroller",
 }
 
 
