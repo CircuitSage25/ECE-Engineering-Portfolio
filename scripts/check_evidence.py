@@ -69,7 +69,14 @@ def check(item, base, fetch):
             raise ValueError(f"Incomplete GTKWave setup in {name}")
         log = result("summary.txt").decode().strip()
         assert log in section and log in readme
+        if number in (26, 27):
+            assert git("show", f"{revision}:scripts/test_trace.py")
+        if number == 28:
+            assert "Held start: 2 more completions" in log
+        if number == 29:
+            assert "all 65536 counter values" in log
         if number == 30:
+            assert "ticks 12, 32 and 45" in log
             assert "PASS 16 MHz ATmega328P" in log and "ticks 12 and 33" in log
         else:
             assert "PASS Icarus RTL, Verilator and synthesized netlist agree" in log

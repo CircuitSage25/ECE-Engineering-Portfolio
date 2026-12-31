@@ -2,13 +2,15 @@
 
 [Portfolio](README.md) · [Tested revisions](VERIFICATION.md) · [Build tools](TOOLS_AND_SETUP.md)
 
+The expanded tests replay trace paths containing spaces and high-address conflicts, keep AES start asserted through two encryptions, scan every 16-bit counter value and test AVR input bounce between timer ticks.
+
 The required plots show expected transitions from the reference models. The observed images are native GTKWave captures of Icarus or simavr traces. The FPGA measurements come from place and route. Both hardware targets were evaluated in software.
 
 <a name="project-26"></a>
 
 ## 26 · Cache replacement at equal capacity
 
-[Tested revision](https://github.com/CircuitSage25/Cache-Memory-Simulator/tree/c90a6fa3188a5f6b298379a2b65db212deb1a559) · [CI](https://github.com/CircuitSage25/Cache-Memory-Simulator/actions/runs/52910036398) · [Simulation](https://github.com/CircuitSage25/Cache-Memory-Simulator/blob/c90a6fa3188a5f6b298379a2b65db212deb1a559/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/Cache-Memory-Simulator/blob/c90a6fa3188a5f6b298379a2b65db212deb1a559/results/synthesis.txt)
+[Tested revision](https://github.com/CircuitSage25/Cache-Memory-Simulator/tree/7631cc713bfba97a95a3fd02882a5404e42d1e37) · [CI](https://github.com/CircuitSage25/Cache-Memory-Simulator/actions/runs/52911617033) · [Simulation](https://github.com/CircuitSage25/Cache-Memory-Simulator/blob/7631cc713bfba97a95a3fd02882a5404e42d1e37/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/Cache-Memory-Simulator/blob/7631cc713bfba97a95a3fd02882a5404e42d1e37/results/synthesis.txt)
 
 Three 128-byte tag stores process the same 32-bit address stream. The experiment isolates how mapping and replacement change the number of hits.
 
@@ -40,7 +42,7 @@ This is a trace-driven tag model with immediate allocation. It omits data, write
 
 ## 27 · Branch prediction with local and global history
 
-[Tested revision](https://github.com/CircuitSage25/Branch-Prediction-Architecture/tree/d4c2b7777287d3dbd14bd8ca51863a12ad22afe4) · [CI](https://github.com/CircuitSage25/Branch-Prediction-Architecture/actions/runs/52910033433) · [Simulation](https://github.com/CircuitSage25/Branch-Prediction-Architecture/blob/d4c2b7777287d3dbd14bd8ca51863a12ad22afe4/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/Branch-Prediction-Architecture/blob/d4c2b7777287d3dbd14bd8ca51863a12ad22afe4/results/synthesis.txt)
+[Tested revision](https://github.com/CircuitSage25/Branch-Prediction-Architecture/tree/c5ba5076195649517c2746e1cb07efecfc9eecde) · [CI](https://github.com/CircuitSage25/Branch-Prediction-Architecture/actions/runs/52911612839) · [Simulation](https://github.com/CircuitSage25/Branch-Prediction-Architecture/blob/c5ba5076195649517c2746e1cb07efecfc9eecde/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/Branch-Prediction-Architecture/blob/c5ba5076195649517c2746e1cb07efecfc9eecde/results/synthesis.txt)
 
 Four direction predictors replay the same sequence of resolved branches. A loop and an aliasing trace show when a global history register helps and when a small local counter is enough.
 
@@ -72,7 +74,7 @@ One branch resolves per enabled cycle. There is no speculation, target buffer or
 
 ## 28 · AES-128 iterative encryption core
 
-[Tested revision](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/tree/7f82158e08f7fc3c471accb42159a890d3c8d40c) · [CI](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/actions/runs/52909853543) · [Simulation](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/blob/7f82158e08f7fc3c471accb42159a890d3c8d40c/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/blob/7f82158e08f7fc3c471accb42159a890d3c8d40c/results/synthesis.txt)
+[Tested revision](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/tree/a523bc500afe6812d50afb3c7693d85169b10b5f) · [CI](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/actions/runs/52911867674) · [Simulation](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/blob/a523bc500afe6812d50afb3c7693d85169b10b5f/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/AES128-Hardware-Accelerator/blob/a523bc500afe6812d50afb3c7693d85169b10b5f/results/synthesis.txt)
 
 A synthesizable Verilog core encrypts one 128-bit block in ten round clocks after acceptance. The testbench checks the ciphertext and the timing of every transaction.
 
@@ -80,7 +82,8 @@ A synthesizable Verilog core encrypts one 128-bit block in ten round clocks afte
 First block 00112233445566778899aabbccddeeff -> 69c4e0d86a7b0430d8cdb78070b4c55a
 6 known answers and 128 deterministic OpenSSL comparisons
 10 abort positions, busy-start rejection and consecutive requests
-PASS 1541 cycles, 134 output bits checked on every edge
+Held start: 2 more completions, 32 idle clocks, reset priority and 12 quiet clocks
+PASS 1607 cycles, 134 output bits checked on every edge
 PASS Icarus RTL, Verilator and synthesized netlist agree
 ```
 
@@ -102,7 +105,7 @@ Educational encryption primitive for a single block. It provides no decryption, 
 
 ## 29 · FPGA front panel with PWM and a debounced counter
 
-[Tested revision](https://github.com/CircuitSage25/FPGA-Digital-System-Design/tree/0116ba25e90ff4c4392da0dbefe4310a8247e7e8) · [CI](https://github.com/CircuitSage25/FPGA-Digital-System-Design/actions/runs/52909816005) · [Simulation](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/0116ba25e90ff4c4392da0dbefe4310a8247e7e8/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/0116ba25e90ff4c4392da0dbefe4310a8247e7e8/results/synthesis.txt) · [Routing](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/0116ba25e90ff4c4392da0dbefe4310a8247e7e8/results/route.txt)
+[Tested revision](https://github.com/CircuitSage25/FPGA-Digital-System-Design/tree/ae31a70d6bedd66254e04b083666e80551f8a2f6) · [CI](https://github.com/CircuitSage25/FPGA-Digital-System-Design/actions/runs/52911808105) · [Simulation](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/ae31a70d6bedd66254e04b083666e80551f8a2f6/results/summary.txt) · [Synthesis](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/ae31a70d6bedd66254e04b083666e80551f8a2f6/results/synthesis.txt) · [Routing](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/ae31a70d6bedd66254e04b083666e80551f8a2f6/results/route.txt)
 
 One clock drives a four-digit hexadecimal display, a button press counter and an 8-bit PWM phase accumulator. The design targets a 12 MHz iCE40 HX1K in a TQ144 package.
 
@@ -112,6 +115,7 @@ Display glyphs: 16 accepted presses: 54
 PASS 5166 cycles, 31 output bits checked on every edge
 PASS Icarus RTL, Verilator and synthesized netlist agree
 PASS 204000 default-parameter clocks, press at 96000 and release at 192000
+PASS all 65536 counter values on four digits and FFFF-to-0000 wrap
 ```
 
 ### Simulation Results (Required)
@@ -126,13 +130,13 @@ At 208 ns the accelerated bench shows `press_event=1` and `count=0001`. Scan sel
 
 ![GTKWave · FPGA front panel](evidence/native/29.png)
 
-Verified by simulation and routing only. No board was programmed. The [pin allocation](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/0116ba25e90ff4c4392da0dbefe4310a8247e7e8/constraints/hx1k.pcf) is a package example, not a board wiring guide. Confirm voltages, pins, drivers and reset conditioning against a real schematic before use. Next, measure bounce and display timing on hardware.
+Verified by simulation and routing only. No board was programmed. The [pin allocation](https://github.com/CircuitSage25/FPGA-Digital-System-Design/blob/ae31a70d6bedd66254e04b083666e80551f8a2f6/constraints/hx1k.pcf) is a package example, not a board wiring guide. Confirm voltages, pins, drivers and reset conditioning against a real schematic before use. Next, measure bounce and display timing on hardware.
 
 <a name="project-30"></a>
 
 ## 30 · ATmega328P interrupt and GPIO laboratory
 
-[Tested revision](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/tree/a2c187a8489f8866b44a17c4f8cb44e8cb96b630) · [CI](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/actions/runs/52909818391) · [Simulation](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/blob/a2c187a8489f8866b44a17c4f8cb44e8cb96b630/results/summary.txt)
+[Tested revision](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/tree/7c682c2cce7e50567817160b8d9c88be1cced98d) · [CI](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/actions/runs/52911797701) · [Simulation](https://github.com/CircuitSage25/Embedded-C-Programming-Lab/blob/7c682c2cce7e50567817160b8d9c88be1cced98d/results/summary.txt)
 
 An AVR program filters noisy button input without busy-waiting. A simavr harness runs the compiled firmware and checks transitions on the microcontroller pins.
 
@@ -140,6 +144,8 @@ An AVR program filters noisy button input without busy-waiting. A simavr harness
 IRQ edges 10, timer ticks 44, heartbeat edges 4, LED transitions 2
 PASS 16 MHz ATmega328P, GPIO, 1 ms timer and external interrupt
 PASS short tap rejected, LED toggled at ticks 12 and 33, final LED low
+PASS four vs five samples, release rearming and 200 us bounce
+PASS LED transitions at ticks 12, 32 and 45 over 48 timer ticks
 ```
 
 ### Simulation Results (Required)

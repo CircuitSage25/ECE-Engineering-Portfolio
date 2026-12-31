@@ -14,9 +14,9 @@ Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPG
 |---|---|
 | [26 · Cache replacement](https://github.com/CircuitSage25/Cache-Memory-Simulator) | [Three hits under LRU and two under FIFO on the policy trace](ARCHITECTURE_AND_FPGA_RESULTS.md#project-26) |
 | [27 · Branch prediction](https://github.com/CircuitSage25/Branch-Prediction-Architecture) | [Gshare predicted 1,021 of 1,024 alternating branches correctly](ARCHITECTURE_AND_FPGA_RESULTS.md#project-27) |
-| [28 · AES-128 core](https://github.com/CircuitSage25/AES128-Hardware-Accelerator) | [134 encryption results and reset at every round boundary](ARCHITECTURE_AND_FPGA_RESULTS.md#project-28) |
-| [29 · FPGA front panel](https://github.com/CircuitSage25/FPGA-Digital-System-Design) | [All 16 glyphs, 7 duty settings and a routed 12 MHz HX1K design](ARCHITECTURE_AND_FPGA_RESULTS.md#project-29) |
-| [30 · AVR interrupts](https://github.com/CircuitSage25/Embedded-C-Programming-Lab) | [10 external interrupts, 44 timer ticks and two qualified LED transitions](ARCHITECTURE_AND_FPGA_RESULTS.md#project-30) |
+| [28 · AES-128 core](https://github.com/CircuitSage25/AES128-Hardware-Accelerator) | [136 completed transactions and reset at every round boundary](ARCHITECTURE_AND_FPGA_RESULTS.md#project-28) |
+| [29 · FPGA front panel](https://github.com/CircuitSage25/FPGA-Digital-System-Design) | [All 65,536 counter values across four digits and a routed 12 MHz HX1K design](ARCHITECTURE_AND_FPGA_RESULTS.md#project-29) |
+| [30 · AVR interrupts](https://github.com/CircuitSage25/Embedded-C-Programming-Lab) | [Two input traces covering 92 timer ticks and a 200 µs bounce](ARCHITECTURE_AND_FPGA_RESULTS.md#project-30) |
 
 ## VLSI and computer architecture
 
