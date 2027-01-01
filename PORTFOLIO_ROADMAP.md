@@ -52,13 +52,15 @@ Each phase contains five independent projects. Start a new phase only on explici
 29. [FPGA-Digital-System-Design](https://github.com/CircuitSage25/FPGA-Digital-System-Design) — Validate on a specified board.
 30. [Embedded-C-Programming-Lab](https://github.com/CircuitSage25/Embedded-C-Programming-Lab) — Measure a physical switch and timer jitter.
 
+<a name="embedded"></a>
+
 ## Day 7 · Embedded systems and microcontrollers
 
-31. `FreeRTOS-Embedded-Projects` — Measure priority inversion.
-32. `Arduino-Sensor-Interfacing` — Inject out-of-range data.
-33. `IMU-Based-Posture-Monitoring` — Calibrate MPU6050 offsets.
-34. `8085-Assembly-Programming-Lab` — Trace flags and registers.
-35. `8051-Microcontroller-Lab` — Verify UART timer reload.
+31. [FreeRTOS-Embedded-Projects](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects) — Time contended locks on a Cortex-M board.
+32. [Arduino-Sensor-Interfacing](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing) — Characterize ADC error near each threshold.
+33. [IMU-Based-Posture-Monitoring](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring) — Measure drift using a rotation fixture.
+34. [8085-Assembly-Programming-Lab](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab) — Compare register dumps with an 8085 trainer.
+35. [8051-Microcontroller-Lab](https://github.com/CircuitSage25/8051-Microcontroller-Lab) — Measure P1 and TXD jitter on hardware.
 
 ## Day 8 · Communication systems
 

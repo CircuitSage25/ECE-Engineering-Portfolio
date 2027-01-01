@@ -8,7 +8,7 @@
 | Design verification and CMOS | 16–20 | [RAM arbitration, UVM scoreboarding, channel stalls, CMOS noise margins and operand isolation](VERIFICATION_AND_CMOS_RESULTS.md) |
 | VLSI and computer architecture | 21–25 | [Nangate45 cell mapping, SKY130 layout and LVS, setup and hold analysis, RISC-V retirement traces and pipeline interlocks](VLSI_AND_ARCHITECTURE_RESULTS.md) |
 | Computer architecture and FPGA | 26–30 | [Cache replacement, prediction accuracy, AES-128 test vectors, iCE40 routing and AVR interrupt timing](ARCHITECTURE_AND_FPGA_RESULTS.md) |
-| Embedded systems and microcontrollers | 31–35 | Measure priority inversion, Inject out-of-range data, Calibrate MPU6050 offsets, Trace flags and registers, Verify UART timer reload |
+| Embedded systems and microcontrollers | 31–35 | [Priority inheritance, ADC hysteresis, MPU6050 calibration, assembly flags and 8051 interrupt timing](EMBEDDED_SYSTEMS_RESULTS.md) |
 | Communication systems | 36–40 | Compare AM, FM and PM spectra, Compare BER against theory, Sweep cyclic prefix and SNR, Inject correctable errors, Check entropy and coding bounds |
 | Digital signal processing | 41–45 | Compare DFT and Goertzel to FFT, Quantify fixed-point error, Measure passband ripple, Check tone amplitude and latency, Compare transform pairs |
 | Analog electronics, PCB and control | 46–50 | Simulate LM358 and LM386 headroom, Measure gain and bandwidth, Sweep sensor hysteresis, Plot Bode, Nyquist and root locus, Measure settling and overshoot |

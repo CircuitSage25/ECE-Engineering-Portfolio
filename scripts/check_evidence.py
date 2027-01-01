@@ -17,7 +17,7 @@ GALLERY = ROOT / "evidence"
 
 def projects():
     combined = {}
-    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture"), (26, "architecture_fpga")):
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture"), (26, "architecture_fpga"), (31, "embedded")):
         rows = json.loads((GALLERY / (filename + ".json")).read_text())
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
@@ -56,8 +56,9 @@ def check(item, base, fetch):
     if not separator or "## Simulation Results (Required)" not in required:
         raise ValueError(f"Missing simulation sections in {name}")
     required = required.split("## Simulation Results (Required)", 1)[1]
-    if 26 <= number <= 30:
-        page = (ROOT / "ARCHITECTURE_AND_FPGA_RESULTS.md").read_text()
+    if 26 <= number <= 35:
+        filename = "EMBEDDED_SYSTEMS_RESULTS.md" if number >= 31 else "ARCHITECTURE_AND_FPGA_RESULTS.md"
+        page = (ROOT / filename).read_text()
         section = page.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
         for file, target, text in (
             ("simulation.png", f"{number}.png", required),
@@ -69,6 +70,19 @@ def check(item, base, fetch):
             raise ValueError(f"Incomplete GTKWave setup in {name}")
         log = result("summary.txt").decode().strip()
         assert log in section and log in readme
+        if 31 <= number <= 35:
+            assert b"$enddefinitions" in result("trace.vcd")
+            assert log.count("DETECTED ") == 1
+            assert git("show", f"{revision}:tests/negative.py")
+            if number in (32, 33):
+                if result("wiring.png") != (GALLERY / "wiring" / f"{number}.png").read_bytes():
+                    raise ValueError(f"Circuit image differs for {name}")
+                assert result("WOKWI-LICENSE.txt") == (GALLERY / "wiring" / "LICENSE.txt").read_bytes()
+                assert "](results/wiring.png)" in readme
+                circuit = json.loads(git("show", f"{revision}:diagram.json"))
+                assert any(p["type"] == "wokwi-arduino-uno" for p in circuit["parts"])
+                assert "PASS Wokwi diagram" in log
+            return f"PASS {number} {name} {revision[:7]} | traces, test log and negative control"
         if number in (26, 27):
             assert git("show", f"{revision}:scripts/test_trace.py")
         if number == 28:

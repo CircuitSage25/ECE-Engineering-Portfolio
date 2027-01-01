@@ -49,3 +49,15 @@ For future work, bring an actual artifact such as a timing report, BER plot or i
 **Does a passing clock constraint validate a board?** The routing tool estimates path delay. It does not check external wiring, display drivers or the real switch waveform.
 
 **Why toggle the LED only after five timer samples?** An interrupt indicates a change. Repeated sampling distinguishes a stable press from short contact bounce.
+
+## Embedded systems and microcontrollers
+
+**How can a medium-priority task delay a high-priority task?** [Compare both FreeRTOS runs](EMBEDDED_SYSTEMS_RESULTS.md#project-31). The worker can preempt the lock owner while a reader waits. Inheritance gives the owner the priority needed to release the mutex first.
+
+**Why does a 3.2 V sample have two possible alarm states?** The sketch retains the last decision between 3.0 V and 3.5 V while armed. A fault or disarm clears that state.
+
+**What does the IMU error bound mean?** It bounds numerical agreement with a reference filter on synthetic inputs. Real accuracy depends on mounting, acceleration and calibration.
+
+**What does carry mean after unsigned subtraction?** It indicates a borrow. Try 00H minus 01H and observe the FFH result.
+
+**Why measure the interrupt spacing separately?** Timer overflow and a write inside the handler occur at different points. Instruction completion can change interrupt dispatch latency.

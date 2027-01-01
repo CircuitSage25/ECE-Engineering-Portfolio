@@ -75,6 +75,16 @@ TOPICS = {
         "fpga verilog ice40 pwm seven-segment-display debouncing yosys nextpnr digital-design",
     "Embedded-C-Programming-Lab":
         "embedded-c atmega328p avr avr-gcc simavr interrupts gpio timers microcontroller",
+    "FreeRTOS-Embedded-Projects":
+        "freertos rtos embedded-c task-scheduling priority-inheritance mutex semaphore queues embedded-systems",
+    "Arduino-Sensor-Interfacing":
+        "arduino arduino-uno atmega328p avr adc uart sensor-interfacing hysteresis simavr",
+    "IMU-Based-Posture-Monitoring":
+        "mpu6050 arduino imu i2c sensor-fusion complementary-filter accelerometer gyroscope simavr",
+    "8085-Assembly-Programming-Lab":
+        "8085 assembly-language microprocessor computer-architecture instruction-set emulation",
+    "8051-Microcontroller-Lab":
+        "8051 mcs51 microcontroller embedded-c sdcc ucsim timers interrupts uart gpio",
 }
 
 

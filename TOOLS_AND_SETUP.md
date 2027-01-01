@@ -47,4 +47,13 @@ All five [labs](VLSI_AND_ARCHITECTURE_RESULTS.md) use Icarus 12.0 and Yosys 0.33
 - For the panel, `make route` uses nextpnr-ice40 and IceStorm for HX1K TQ144 placement, routing and packing. Replace the package pin example with verified board constraints before programming hardware.
 - The embedded lab uses avr-gcc, avr-libc, a host C compiler and libsimavr. The harness loads an ATmega328P ELF and captures pin changes.
 
+## Embedded systems and microcontrollers
+
+[Embedded systems evidence](EMBEDDED_SYSTEMS_RESULTS.md) pairs the expected behavior with native GTKWave captures. The projects target Debian 13. Use the package list in each README and run `make check` from the corresponding repository.
+
+- FreeRTOS-Kernel V11.2.0 uses the Linux GCC POSIX port. The captured events describe order without measuring elapsed task time.
+- AVR GCC and ArduinoCore-avr 1.8.6 produce ATmega328P firmware. simavr supplies controlled inputs and records pin transitions. Wokwi CLI 0.29.1 checks the editable circuit files with `wokwi-cli lint --offline --warnings-as-errors .`.
+- The assembly harness builds only the 8085 instruction forms used in the examples. An 8080 emulator executes the shared opcodes.
+- SDCC 4.5.0 compiles the 8051 firmware. µCsim 0.8.15 records the port, timer reloads, RAM counters and serial output.
+
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

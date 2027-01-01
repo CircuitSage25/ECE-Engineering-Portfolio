@@ -6,6 +6,18 @@ Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPG
 
 [**Verification record**](VERIFICATION.md) · [SystemVerilog results](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
 
+## Embedded systems and microcontrollers
+
+[Explore the circuit diagrams, tests and native GTKWave captures](EMBEDDED_SYSTEMS_RESULTS.md). The Arduino projects include editable Wokwi circuits and firmware tests in simavr.
+
+| Project | What I checked |
+|---|---|
+| [31 · FreeRTOS priority inheritance](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects) | [64 intervening work units with a binary semaphore and zero with a mutex](EMBEDDED_SYSTEMS_RESULTS.md#project-31) |
+| [32 · Arduino sensor interface](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing) | [16 conversions including faults, both rails and disarming](EMBEDDED_SYSTEMS_RESULTS.md#project-32) |
+| [33 · MPU6050 posture monitor](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring) | [72 I²C bursts, two tilt holds and sensor fault recovery](EMBEDDED_SYSTEMS_RESULTS.md#project-33) |
+| [34 · 8085 assembly](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab) | [327,680 arithmetic and logic cases plus 2,048 block tests](EMBEDDED_SYSTEMS_RESULTS.md#project-34) |
+| [35 · 8051 peripherals](https://github.com/CircuitSage25/8051-Microcontroller-Lab) | [80 timer interrupts, 20 divider transitions and nine serial bytes](EMBEDDED_SYSTEMS_RESULTS.md#project-35) |
+
 ## Computer architecture, FPGA and embedded C
 
 [Compare expected behavior with native waveforms](ARCHITECTURE_AND_FPGA_RESULTS.md). FPGA routing and AVR emulation are software results. Physical measurements remain open.
