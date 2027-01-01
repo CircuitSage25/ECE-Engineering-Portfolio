@@ -2,7 +2,7 @@
 
 [Verification record](VERIFICATION.md) · [Project tracker](PROJECT_TRACKER.md) · [Toolchain](TOOLS_AND_SETUP.md)
 
-Each lab includes a clean build, a reference check and a deliberately faulty copy that the test must reject. Run `make check` inside the linked repository. Open the recorded traces with `make wave` after installing GTKWave.
+Each lab includes a clean build, a reference check and a deliberately faulty copy that the test must reject. Run `make check` inside the linked repository. Open a fresh trace with `make wave` after installing GTKWave.
 
 The Arduino diagrams are wiring views rendered from the project files with Wokwi Elements. Wokwi CLI checked the connections. simavr executed the firmware with controlled inputs. The scheduler and assembly traces use event indices. The two AVR traces and the 8051 trace use simulated time. No physical board measurements are claimed.
 
@@ -10,12 +10,15 @@ The Arduino diagrams are wiring views rendered from the project files with Wokwi
 
 ## 31 · FreeRTOS priority inheritance
 
-[Source at `171902e`](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/tree/171902ecd8f70ef81720780d6205932ad0e58d5a) · [Passing workflow](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/actions/runs/53089353346) · [Test log](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/blob/171902ecd8f70ef81720780d6205932ad0e58d5a/results/summary.txt) · [VCD](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/blob/171902ecd8f70ef81720780d6205932ad0e58d5a/results/trace.vcd)
+[Source at `ee808d2`](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/tree/ee808d2a96dd3fff9ce50c2cd031ba4819f1c888) · [Passing workflow](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/actions/runs/53091759097) · [Test log](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/blob/ee808d2a96dd3fff9ce50c2cd031ba4819f1c888/results/summary.txt) · [VCD](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects/blob/ee808d2a96dd3fff9ce50c2cd031ba4819f1c888/results/trace.vcd)
 
 The POSIX port runs the FreeRTOS kernel. A binary semaphore allows the worker to run while the reader waits. With a mutex the owner inherits priority 3 and releases the resource first. The horizontal coordinate is an event index.
 
+Each mailbox test attempts a second send with a different value. It confirms that a peek preserves the original message and that the drained queue accepts new data.
+
 ```text
 PASS 40 kernel runs, 280 ordered task events, queue full and empty checks
+PASS rejected distinct value, non-destructive peek, drain and queue reuse in every run
 PASS binary semaphore: 64 intervening work units, owner priority 1
 PASS mutex: 0 intervening work units, owner priority 1 -> 3 -> 1
 DETECTED worker stops after 63 work units
@@ -39,14 +42,18 @@ The marker at event 9 shows task 1 releasing the mutex at effective priority 3 w
 
 ## 32 · Arduino sensor interface
 
-[Source at `df32d9f`](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/tree/df32d9f6d86ab1d171f09b6c1818ee5fedc15334) · [Passing workflow](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/actions/runs/53089669630) · [Test log](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/df32d9f6d86ab1d171f09b6c1818ee5fedc15334/results/summary.txt) · [VCD](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/df32d9f6d86ab1d171f09b6c1818ee5fedc15334/results/trace.vcd)
+[Source at `3f0173c`](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/tree/3f0173c3aabcd1c35ab669d31d5994163fc00dd9) · [Passing workflow](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/actions/runs/53091774677) · [Test log](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/3f0173c3aabcd1c35ab669d31d5994163fc00dd9/results/summary.txt) · [VCD](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/3f0173c3aabcd1c35ab669d31d5994163fc00dd9/results/trace.vcd)
 
 An ATmega328P sketch reads a potentiometer model and an arm switch. The test fixture replaces the potentiometer with a sequence of calibrated millivolt inputs and checks the reported state against the output pins.
+
+The screenshot shows 16 directed cases. The separate [2,048-reading sweep](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/3f0173c3aabcd1c35ab669d31d5994163fc00dd9/results/sweep.csv) tests all 1,024 codes in both directions. The alarm sets at code 716 on the way up and clears at 613 on the way down.
 
 ```text
 PASS Wokwi diagram, 5 parts, 9 wires and Uno pin assignments
 PASS 16 ADC and UART frames, 4 out-of-range readings, 0 and 5000 mV rails
 PASS both hysteresis directions, disarm, recovery and simulated GPIO pins
+PASS 2048 sweep conversions, all 1024 ADC codes in each direction
+PASS valid codes 52..971, rising alarm at 716, falling clear at 613
 DETECTED alarm clears early at 3.2 V
 ```
 
@@ -54,7 +61,7 @@ DETECTED alarm clears early at 3.2 V
 
 ![Arduino sensor interface wiring with Wokwi Elements](evidence/wiring/32.png)
 
-[Editable diagram](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/df32d9f6d86ab1d171f09b6c1818ee5fedc15334/diagram.json) · [Pin checks](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/df32d9f6d86ab1d171f09b6c1818ee5fedc15334/tests/diagram.py) · [Wokwi Elements license](evidence/wiring/LICENSE.txt)
+[Editable diagram](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/3f0173c3aabcd1c35ab669d31d5994163fc00dd9/diagram.json) · [Pin checks](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing/blob/3f0173c3aabcd1c35ab669d31d5994163fc00dd9/tests/diagram.py) · [Wokwi Elements license](evidence/wiring/LICENSE.txt)
 
 ### Simulation Results (Required)
 
@@ -74,15 +81,19 @@ At 57 ms the 3.2 V stimulus is inside the hysteresis band. D2 is high, the fault
 
 ## 33 · MPU6050 posture monitor
 
-[Source at `4a76763`](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/tree/4a76763de6b793c6b450dfcebddcc8e0f25eddd0) · [Passing workflow](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/actions/runs/53089678959) · [Test log](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/4a76763de6b793c6b450dfcebddcc8e0f25eddd0/results/summary.txt) · [VCD](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/4a76763de6b793c6b450dfcebddcc8e0f25eddd0/results/trace.vcd)
+[Source at `17e7298`](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/tree/17e7298e37ad2e6f7178661ba5737b5e6575ecb6) · [Passing workflow](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/actions/runs/53091785496) · [Test log](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/results/summary.txt) · [VCD](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/results/trace.vcd)
 
 The simulated MPU6050 supplies register data to the Arduino Wire library. The sketch rejects a bad identity, calibrates 16 samples and responds to ±30° holds. The 0.02° tolerance is relative to the filter calculation on synthetic inputs. It does not quantify wearable accuracy.
+
+The screenshot shows the 73-report tilt test. The [39-report recovery test](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/results/recovery.csv) checks two calibration restarts, sensor faults and a missing I²C acknowledgement. The first valid report after reconfiguration follows rejection of a long sampling interval.
 
 ```text
 PASS Wokwi diagram, 6 parts, 11 wires and Uno pin assignments
 PASS 2 identity reads, 3 configuration registers, 72 I2C bursts of 14 bytes
 PASS 16 calibration samples, gyro pulse, +/-30 degree holds, filter error <0.02 deg
 PASS 73 UART reports, 27 alert frames, ID retry, invalid acceleration and recovery
+PASS 39 recovery reports, 2 calibration restarts and 3 invalid orientations or loads
+PASS I2C address NACK, register reconfiguration, long-gap rejection and recovery
 DETECTED incorrect gyroscope sensitivity
 ```
 
@@ -90,7 +101,7 @@ DETECTED incorrect gyroscope sensitivity
 
 ![MPU6050 posture monitor wiring with Wokwi Elements](evidence/wiring/33.png)
 
-[Editable diagram](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/4a76763de6b793c6b450dfcebddcc8e0f25eddd0/diagram.json) · [Pin checks](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/4a76763de6b793c6b450dfcebddcc8e0f25eddd0/tests/diagram.py) · [Wokwi Elements license](evidence/wiring/LICENSE.txt)
+[Editable diagram](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/diagram.json) · [Pin checks](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/tests/diagram.py) · [Wokwi Elements license](evidence/wiring/LICENSE.txt)
 
 ### Simulation Results (Required)
 
@@ -110,13 +121,16 @@ The marker at 1.34 s lies inside the second alert. The short fault pulse near 1.
 
 ## 34 · 8085 assembly
 
-[Source at `c579862`](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/tree/c5798624cc2d92e5ff15b07dd7b56b2a350be212) · [Passing workflow](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/actions/runs/53089366004) · [Test log](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/blob/c5798624cc2d92e5ff15b07dd7b56b2a350be212/results/summary.txt) · [VCD](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/blob/c5798624cc2d92e5ff15b07dd7b56b2a350be212/results/trace.vcd)
+[Source at `aec12e4`](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/tree/aec12e41f33cd711e4d2dfb4f948e052f0be5539) · [Passing workflow](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/actions/runs/53091796106) · [Test log](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/blob/aec12e41f33cd711e4d2dfb4f948e052f0be5539/results/summary.txt) · [VCD](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/blob/aec12e41f33cd711e4d2dfb4f948e052f0be5539/results/trace.vcd)
 
 The harness assembles seven programs and executes the shared 8080/8085 subset on an 8080 model. The view shows FFH + 01H and 00H − 01H. Each horizontal step is one completed instruction. Device-specific timing and auxiliary carry remain outside the test.
+
+A separate enumeration covers all 1,024 five-byte arrays over 00H, 7FH, 80H and FFH. It checks unsigned order, duplicate preservation and the exact number of writes from adjacent swaps.
 
 ```text
 PASS 327680 ALU cases, accumulator, store, carry/borrow, zero, sign and parity
 PASS 1024 copies and 1024 sorts, every length 0..255, bounded memory accesses
+PASS 1024 additional five-byte sorts over 00, 7F, 80 and FF, exact swap counts
 DETECTED SUB substituted for ADD
 ```
 
@@ -138,13 +152,16 @@ The trace contains two fresh runs. At instruction index 9, A is FFH and carry is
 
 ## 35 · 8051 peripherals
 
-[Source at `1214961`](https://github.com/CircuitSage25/8051-Microcontroller-Lab/tree/12149612eca67c3906e6082b3093293751028662) · [Passing workflow](https://github.com/CircuitSage25/8051-Microcontroller-Lab/actions/runs/53089374589) · [Test log](https://github.com/CircuitSage25/8051-Microcontroller-Lab/blob/12149612eca67c3906e6082b3093293751028662/results/summary.txt) · [VCD](https://github.com/CircuitSage25/8051-Microcontroller-Lab/blob/12149612eca67c3906e6082b3093293751028662/results/trace.vcd)
+[Source at `b82ab02`](https://github.com/CircuitSage25/8051-Microcontroller-Lab/tree/b82ab02be5bfab322fa3860bf6b7f597de0fdb76) · [Passing workflow](https://github.com/CircuitSage25/8051-Microcontroller-Lab/actions/runs/53091806314) · [Test log](https://github.com/CircuitSage25/8051-Microcontroller-Lab/blob/b82ab02be5bfab322fa3860bf6b7f597de0fdb76/results/summary.txt) · [VCD](https://github.com/CircuitSage25/8051-Microcontroller-Lab/blob/b82ab02be5bfab322fa3860bf6b7f597de0fdb76/results/trace.vcd)
 
 Timer 0 supplies the interrupt and Timer 1 sets the UART baud rate. The nominal overflow period is 249.566 µs. The measured mean spacing of counter writes inside the ISR was 250.637 µs. The UART produced the expected message including CR and LF.
+
+Five register checks confirm the UART configuration, baud multiplier, timer modes, interrupt enables and timer shutdown.
 
 ```text
 PASS 80 Timer0 interrupts, 20 divided GPIO transitions and final P1=00
 PASS TH0=1A, nominal interval 249.566 us, ISR spacing within 2 machine cycles
+PASS TMOD=22, UART mode 1, SMOD=0, interrupts enabled and both timers stopped
 PASS TH1=FD, 9600 baud, all 9 UART bytes and 8 inter-byte gaps
 DETECTED Timer 0 reload changed by one count
 ```

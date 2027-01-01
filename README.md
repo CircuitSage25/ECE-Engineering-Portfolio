@@ -12,11 +12,11 @@ Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPG
 
 | Project | What I checked |
 |---|---|
-| [31 · FreeRTOS priority inheritance](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects) | [64 intervening work units with a binary semaphore and zero with a mutex](EMBEDDED_SYSTEMS_RESULTS.md#project-31) |
-| [32 · Arduino sensor interface](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing) | [16 conversions including faults, both rails and disarming](EMBEDDED_SYSTEMS_RESULTS.md#project-32) |
-| [33 · MPU6050 posture monitor](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring) | [72 I²C bursts, two tilt holds and sensor fault recovery](EMBEDDED_SYSTEMS_RESULTS.md#project-33) |
-| [34 · 8085 assembly](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab) | [327,680 arithmetic and logic cases plus 2,048 block tests](EMBEDDED_SYSTEMS_RESULTS.md#project-34) |
-| [35 · 8051 peripherals](https://github.com/CircuitSage25/8051-Microcontroller-Lab) | [80 timer interrupts, 20 divider transitions and nine serial bytes](EMBEDDED_SYSTEMS_RESULTS.md#project-35) |
+| [31 · FreeRTOS priority inheritance](https://github.com/CircuitSage25/FreeRTOS-Embedded-Projects) | [64 intervening work units with a semaphore, zero with a mutex, and safe queue reuse](EMBEDDED_SYSTEMS_RESULTS.md#project-31) |
+| [32 · Arduino sensor interface](https://github.com/CircuitSage25/Arduino-Sensor-Interfacing) | [2,064 conversions covering every ADC code, both directions and disarming](EMBEDDED_SYSTEMS_RESULTS.md#project-32) |
+| [33 · MPU6050 posture monitor](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring) | [112 reports covering tilt, interrupted calibration and I²C recovery](EMBEDDED_SYSTEMS_RESULTS.md#project-33) |
+| [34 · 8085 assembly](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab) | [327,680 arithmetic and logic cases plus 3,072 copy and sort tests](EMBEDDED_SYSTEMS_RESULTS.md#project-34) |
+| [35 · 8051 peripherals](https://github.com/CircuitSage25/8051-Microcontroller-Lab) | [80 timer interrupts, nine serial bytes and five register checks](EMBEDDED_SYSTEMS_RESULTS.md#project-35) |
 
 ## Computer architecture, FPGA and embedded C
 

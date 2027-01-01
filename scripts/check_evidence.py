@@ -82,6 +82,10 @@ def check(item, base, fetch):
                 circuit = json.loads(git("show", f"{revision}:diagram.json"))
                 assert any(p["type"] == "wokwi-arduino-uno" for p in circuit["parts"])
                 assert "PASS Wokwi diagram" in log
+                report, count = ("sweep.csv", 2048) if number == 32 else ("recovery.csv", 39)
+                assert len(result(report).splitlines()) == count
+                assert f"(https://github.com/CircuitSage25/{name}/blob/{revision}/results/{report})" in section
+                assert f"](results/{report})" in readme
             return f"PASS {number} {name} {revision[:7]} | traces, test log and negative control"
         if number in (26, 27):
             assert git("show", f"{revision}:scripts/test_trace.py")
