@@ -58,6 +58,15 @@ All five [labs](VLSI_AND_ARCHITECTURE_RESULTS.md) use Icarus 12.0 and Yosys 0.33
 
 ## Communication systems
 
-[Reference and observed plots](COMMUNICATION_SYSTEMS_RESULTS.md) were generated with Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8. In each repository, activate a clean virtual environment, run `python -m pip install -r requirements.txt` and then `make check`. The tests execute the README examples. The simulation writes to `build/` and checks the published data under `results/`. The OFDM link adds `make crosscheck` using GNU Octave 9.4.0 locally.
+[The observed plots](COMMUNICATION_SYSTEMS_RESULTS.md) come directly from MATLAB R2025b on GitHub Actions. Run the following commands from a project root with base MATLAB.
+
+```matlab
+addpath('matlab')
+run_lab
+```
+
+The figure, CSV and log are written to `build/matlab/`. The published exports and checksums are in `results/matlab/`.
+
+The independent Python experiments use Python 3.12, NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8. In each repository, activate a clean virtual environment, run `python -m pip install -r requirements.txt` and then `make check`. The tests execute the README examples. The simulation writes to `build/` and checks the published data under `results/`. The OFDM link adds `make crosscheck` using GNU Octave 9.4.0 locally.
 
 For later phases consult the tools column in [the tracker](PROJECT_TRACKER.md). Check simulator feature support, device libraries and target boards before choosing versions. Separate generic synthesis from technology mapping, timing closure and board measurements.

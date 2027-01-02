@@ -145,6 +145,11 @@ for number in range(36, 41):
     url = row[10].strip()
     assert f'{url}/tree/{entry["commit"]}' in section
     assert f'{url}/blob/{entry["commit"]}/results/measurements.csv' in section
+    assert f"(evidence/matlab/{number}.png)" in observed
+    assert "MATLAB R2025b" in observed
+    assert f'{url}/blob/{entry["matlab_commit"]}/matlab/run_lab.m' in section
+    assert f'{url}/actions/runs/{entry["matlab_run"]}' in section
+    assert f'{url}/blob/{entry["commit"]}/results/matlab/measurements.csv' in section
     assert f'{url}/actions/runs/{entry["run"]}' in section
     assert "PASS " in observed
 print("PASS communications plots, data links and publication states")

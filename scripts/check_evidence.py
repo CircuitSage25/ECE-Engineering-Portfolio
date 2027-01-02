@@ -4,6 +4,7 @@ Use sibling Git checkouts by default. With --fetch, download each pinned Git
 tree into a temporary directory. No project code is executed by this check.
 """
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -62,16 +63,29 @@ def check(item, base, fetch):
         for file, target, part in (
             ("expected.png", f"{number}.png", required),
             ("observed.png", f"observed/{number}.png", observed),
+            ("matlab/observed.png", f"matlab/{number}.png", observed),
         ):
             if f"](results/{file})" not in part or result(file) != (GALLERY / target).read_bytes():
                 raise ValueError(f"Plot differs in {name}/{file}")
         summary = result("summary.txt").decode().strip()
         if not summary or summary not in section or summary not in observed:
             raise ValueError(f"Simulation log differs in {name}")
+        native = result("matlab/summary.txt").decode().strip()
+        if not native.startswith("MATLAB R2025b") or native not in section:
+            raise ValueError(f"Missing MATLAB runtime and measurements in {name}")
+        if len(result("matlab/measurements.csv").splitlines()) != len(result("measurements.csv").splitlines()):
+            raise ValueError(f"MATLAB and Python measurement grids differ in size for {name}")
+        manifest = result("matlab/SHA256SUMS").decode().splitlines()
+        files = {"matlab/run_lab.m": git("show", f"{revision}:matlab/run_lab.m")}
+        for filename in ("observed.png", "measurements.csv", "summary.txt"):
+            files[f"build/matlab/{filename}"] = result(f"matlab/{filename}")
+        hashes = {key: hashlib.sha256(data).hexdigest() for key, data in files.items()}
+        if {key: value for value, key in (line.split() for line in manifest)} != hashes:
+            raise ValueError(f"MATLAB job checksums do not match {name}")
         count = len(result("measurements.csv").splitlines()) - 1
         if count != (51, 30, 25, 8, 20)[number - 36]:
             raise ValueError(f"Incorrect number of measurements in {name}")
-        return f"PASS {number} {name} {revision[:7]} | reference, simulation and {count} measurements"
+        return f"PASS {number} {name} {revision[:7]} | reference, MATLAB and Python with {count} measurements each"
     if 26 <= number <= 35:
         filename = "EMBEDDED_SYSTEMS_RESULTS.md" if number >= 31 else "ARCHITECTURE_AND_FPGA_RESULTS.md"
         page = (ROOT / filename).read_text()

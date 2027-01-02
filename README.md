@@ -8,7 +8,7 @@ Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPG
 
 ## Communication systems
 
-[Compare simulated spectra, error rates and channel capacities with theory](COMMUNICATION_SYSTEMS_RESULTS.md). In the two-path OFDM link, an eight-sample cyclic prefix cut the error rate from 3.98% to 1.75% at 12 dB. A longer prefix used more airtime without lowering the error count.
+[Compare native MATLAB figures with theory and independent Python simulations](COMMUNICATION_SYSTEMS_RESULTS.md). In MATLAB, an eight-sample cyclic prefix cut the two-path OFDM bit error rate from 3.90% to 1.73% at 12 dB. A longer prefix used more airtime without lowering the error count.
 
 [Analog modulation](https://github.com/CircuitSage25/Analog-Communication-Lab) · [Digital modulation](https://github.com/CircuitSage25/Digital-Modulation-Simulator) · [OFDM](https://github.com/CircuitSage25/OFDM-Communication-System) · [Error correction](https://github.com/CircuitSage25/Error-Correction-Coding-Lab) · [Information theory](https://github.com/CircuitSage25/Information-Theory-Toolkit)
 
