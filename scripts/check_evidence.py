@@ -17,16 +17,11 @@ GALLERY = ROOT / "evidence"
 
 def projects():
     combined = {}
-    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture"), (26, "architecture_fpga"), (31, "embedded")):
+    for start, filename in ((1, "digital_logic"), (6, "rtl_revisions"), (11, "systemverilog"), (16, "verification_cmos"), (21, "vlsi_architecture"), (26, "architecture_fpga"), (31, "embedded"), (36, "communications")):
         rows = json.loads((GALLERY / (filename + ".json")).read_text())
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
         combined.update({int(k): row for k, row in rows.items()})
-    # Only include projects with a public revision and an Actions run.
-    rows = json.loads((GALLERY / "communications.json").read_text())
-    if set(rows) not in ({str(i) for i in range(36, end)} for end in (40, 41)):
-        raise ValueError("Unexpected communications project numbers")
-    combined.update({int(k): row for k, row in rows.items()})
     return combined
 
 

@@ -9,7 +9,7 @@
 | VLSI and computer architecture | 21–25 | [Nangate45 cell mapping, SKY130 layout and LVS, setup and hold analysis, RISC-V retirement traces and pipeline interlocks](VLSI_AND_ARCHITECTURE_RESULTS.md) |
 | Computer architecture and FPGA | 26–30 | [Cache replacement, prediction accuracy, AES-128 test vectors, iCE40 routing and AVR interrupt timing](ARCHITECTURE_AND_FPGA_RESULTS.md) |
 | Embedded systems and microcontrollers | 31–35 | [Priority inheritance, ADC hysteresis, MPU6050 calibration, assembly flags and 8051 interrupt timing](EMBEDDED_SYSTEMS_RESULTS.md) |
-| Communication systems | 36–40 | [Modulation spectra, BER, OFDM and error control](COMMUNICATION_SYSTEMS_RESULTS.md). Entropy and channel capacity verified locally. |
+| Communication systems | 36–40 | [Modulation spectra, BER, OFDM, error control, Huffman coding and channel capacity](COMMUNICATION_SYSTEMS_RESULTS.md) |
 | Digital signal processing | 41–45 | Compare DFT and Goertzel to FFT, Quantify fixed-point error, Measure passband ripple, Check tone amplitude and latency, Compare transform pairs |
 | Analog electronics, PCB and control | 46–50 | Simulate LM358 and LM386 headroom, Measure gain and bandwidth, Sweep sensor hysteresis, Plot Bode, Nyquist and root locus, Measure settling and overshoot |
 

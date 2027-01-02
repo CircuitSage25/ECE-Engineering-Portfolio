@@ -93,6 +93,8 @@ TOPICS = {
         "ofdm digital-communications fft ifft cyclic-prefix multipath equalization awgn bit-error-rate python",
     "Error-Correction-Coding-Lab":
         "error-correction channel-coding hamming-code crc convolutional-codes viterbi-algorithm digital-communications python",
+    "Information-Theory-Toolkit":
+        "information-theory entropy huffman-coding source-coding mutual-information channel-capacity python",
 }
 
 

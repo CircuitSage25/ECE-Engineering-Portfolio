@@ -69,3 +69,7 @@ For future work, bring an actual artifact such as a timing report, BER plot or i
 **Why do coherent QPSK and BPSK have the same BER in AWGN?** QPSK splits two independent bits across orthogonal coordinates. At equal energy per bit each has the same decision distance and noise variance as BPSK.
 
 **Can a CRC miss a burst?** A degree-eight generator detects all bursts of span eight or less. An error equal to the generator has zero remainder and spans nine bits. [See the injected faults](COMMUNICATION_SYSTEMS_RESULTS.md#project-39).
+
+**How does SECDED detect two flipped bits?** A nonzero Hamming syndrome with even overall parity signals a double fault under the two-error assumption. The receiver rejects the word instead of applying a single-bit correction. [See the fault counts](COMMUNICATION_SYSTEMS_RESULTS.md#project-39).
+
+**When does a uniform input fail to maximize capacity?** In the example Z channel, one input is noiseless while the other can produce either output. The optimum assigns probability 0.4 to the noisy input, producing about 0.322 bits per use. [Compare the channel models](COMMUNICATION_SYSTEMS_RESULTS.md#project-40).

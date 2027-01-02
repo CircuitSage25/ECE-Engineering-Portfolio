@@ -134,11 +134,9 @@ print("PASS five embedded projects with ten waveforms, five negative controls an
 
 communications = Path("COMMUNICATION_SYSTEMS_RESULTS.md").read_text()
 for number in range(36, 41):
-    entry = projects().get(number)
+    entry = projects()[number]
     row = rows[number - 1]
-    if entry is None:
-        assert row[11].strip() == "BLOCKED" and not row[10].strip().startswith("https://")
-        continue
+    assert row[11].strip() == "PUBLISHED"
     section = communications.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
     reference, observed = section.split("### Simulation Results (Observed)")
     assert "### Simulation Results (Required)" in reference

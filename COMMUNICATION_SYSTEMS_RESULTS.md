@@ -2,15 +2,17 @@
 
 [Verification record](VERIFICATION.md) · [Setup](TOOLS_AND_SETUP.md#communication-systems) · [Project tracker](PROJECT_TRACKER.md)
 
-The reference model in each comparison is derived from the signal or channel equations. The observed plots come from software simulations. Each CSV lists the raw values behind the comparison. The random seed is 2026. All measurements refer to the linked revisions.
+The reference model in each comparison is derived from the signal or channel equations. The observed plots come from software simulations. Each CSV contains the values behind the comparison. The Monte Carlo runs use seed 2026. All measurements refer to the linked revisions.
 
 To reproduce a result, install that repository's Python requirements and run `make check`. The OFDM project also supports `make crosscheck` with GNU Octave.
+
+The five projects include 34 unit tests and five executable README examples. The checks compare new CSV data and plots against the published results. They cover malformed inputs, spectral nulls, coding failures and very small probabilities.
 
 <a name="project-36"></a>
 
 ## 36 · [Analog communication lab](https://github.com/CircuitSage25/Analog-Communication-Lab)
 
-[Tested source](https://github.com/CircuitSage25/Analog-Communication-Lab/tree/4c2fd7c467f8f36548c53b33c0f0a456454ca05c) · [Measurements](https://github.com/CircuitSage25/Analog-Communication-Lab/blob/4c2fd7c467f8f36548c53b33c0f0a456454ca05c/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Analog-Communication-Lab/actions/runs/53255326033)
+[Tested source](https://github.com/CircuitSage25/Analog-Communication-Lab/tree/42ea630790e140b1e9f3d189596861b9c3047b27) · [Measurements](https://github.com/CircuitSage25/Analog-Communication-Lab/blob/42ea630790e140b1e9f3d189596861b9c3047b27/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Analog-Communication-Lab/actions/runs/53258661530)
 
 ### Simulation Results (Required)
 
@@ -35,7 +37,7 @@ PASS All recovery RMSEs below 1e-6 and peak line errors below 1e-7
 
 ## 37 · [Digital modulation simulator](https://github.com/CircuitSage25/Digital-Modulation-Simulator)
 
-[Tested source](https://github.com/CircuitSage25/Digital-Modulation-Simulator/tree/16a82f4610c6577f44ccebca41df0c3401b2ddfe) · [Measurements](https://github.com/CircuitSage25/Digital-Modulation-Simulator/blob/16a82f4610c6577f44ccebca41df0c3401b2ddfe/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Digital-Modulation-Simulator/actions/runs/53255340069)
+[Tested source](https://github.com/CircuitSage25/Digital-Modulation-Simulator/tree/0dbbea141191726b09903bdf10f880b8daddae90) · [Measurements](https://github.com/CircuitSage25/Digital-Modulation-Simulator/blob/0dbbea141191726b09903bdf10f880b8daddae90/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Digital-Modulation-Simulator/actions/runs/53258661290)
 
 ### Simulation Results (Required)
 
@@ -60,9 +62,9 @@ PASS 30 BER points within the symbol-aware tolerance, 7200000 transmitted bits
 
 <a name="project-38"></a>
 
-## 38 · [OFDM link](https://github.com/CircuitSage25/OFDM-Communication-System)
+## 38 · [OFDM communication system](https://github.com/CircuitSage25/OFDM-Communication-System)
 
-[Tested source](https://github.com/CircuitSage25/OFDM-Communication-System/tree/b82b0c5826d8f537b5596b02b28c5d5dee01dc95) · [Measurements](https://github.com/CircuitSage25/OFDM-Communication-System/blob/b82b0c5826d8f537b5596b02b28c5d5dee01dc95/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/OFDM-Communication-System/actions/runs/53255349918)
+[Tested source](https://github.com/CircuitSage25/OFDM-Communication-System/tree/d1b89648c0be31ae2972c9c9f0811a970ef5e12a) · [Measurements](https://github.com/CircuitSage25/OFDM-Communication-System/blob/d1b89648c0be31ae2972c9c9f0811a970ef5e12a/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/OFDM-Communication-System/actions/runs/53258672378)
 
 ### Simulation Results (Required)
 
@@ -89,9 +91,11 @@ PASS 15 BER checks against theory, 2 short-prefix power checks, CP 8 and 16 agre
 
 ## 39 · [Error correction and detection lab](https://github.com/CircuitSage25/Error-Correction-Coding-Lab)
 
-[Tested source](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/tree/e9d2ff0ac2095a23cfe98448be986b98c0d6e0e0) · [Measurements](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/blob/e9d2ff0ac2095a23cfe98448be986b98c0d6e0e0/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/actions/runs/53255360208)
+[Tested source](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/tree/e74595a94879cd4847b6f2fad24af4f8c4c9be23) · [Measurements](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/blob/e74595a94879cd4847b6f2fad24af4f8c4c9be23/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/actions/runs/53258673333)
 
 ### Simulation Results (Required)
+
+For 16 possible payloads, the extended code must correct all 16 × 8 single faults and reject all 16 × 28 double faults. The BER plot uses the original (7,4) code.
 
 The uncoded BER equals the flip probability p. The Hamming reference sums radius-one decoding regions around codewords of weights 0, 3, 4 and 7 with multiplicities 1, 7, 7 and 1. A degree-eight CRC detects every nonzero burst of span up to eight bits. The right panel counts every placement and interior bit pattern in the 80-bit frame.
 
@@ -105,7 +109,33 @@ At p = 0.04, hard-decision Viterbi decoding reduced 1,652 raw errors to 161 in e
 
 ```text
 PASS 112 of 112 single-bit Hamming errors corrected
+PASS SECDED (8,4) corrected 128 single faults and rejected 448 double faults
 PASS CRC-8 check F4, 9471 bursts of spans 1..8 detected, 9-bit counterexample confirmed
 PASS 8 BSC points within bounds for uncoded and Hamming BER
 PASS At p=0.04, uncoded 1652, Hamming 501, Viterbi 161 errors in 40000 bits
+```
+
+<a name="project-40"></a>
+
+## 40 · [Information theory toolkit](https://github.com/CircuitSage25/Information-Theory-Toolkit)
+
+[Tested source](https://github.com/CircuitSage25/Information-Theory-Toolkit/tree/f048d6c6ec348e261b8f215b6e36cc64590d94b5) · [Measurements](https://github.com/CircuitSage25/Information-Theory-Toolkit/blob/f048d6c6ec348e261b8f215b6e36cc64590d94b5/results/measurements.csv) · [Passing workflow](https://github.com/CircuitSage25/Information-Theory-Toolkit/actions/runs/53258665119)
+
+### Simulation Results (Required)
+
+A binary symmetric channel with crossover p has capacity 1 − H₂(p) bits per use. A Z channel with rows (1,0) and (½,½) has capacity log₂(1.25) at P(X=1) = 0.4. For bandwidth B in Hz, the ideal AWGN limit is B log₂(1 + SNR) bit/s using a linear power ratio.
+
+![Entropy lower bounds and the binary symmetric channel capacity curve](evidence/40.png)
+
+### Simulation Results (Observed)
+
+The skewed source had entropy 1.3190 bits/symbol and a Huffman expectation of 1.45. The sampled mean was 1.44255. The dyadic source reached the entropy bound in expectation. Each BSC point uses 120,000 fair input bits. Gaussian channel rows report calculated limits only.
+
+![Sampled Huffman lengths and mutual information from observed binary pairs](evidence/observed/40.png)
+
+```text
+PASS 60000 Huffman symbols round trip, 3 entropy bounds and Kraft sums
+PASS 11 BSC capacities within 1e-10 bit/use, empirical information within 0.012 bit/use
+PASS Z channel capacity 0.321928 bit/use, P(X=1) 0.400000
+PASS 5 AWGN limits, 1 MHz at 10 dB gives 3459431.619 bit/s
 ```

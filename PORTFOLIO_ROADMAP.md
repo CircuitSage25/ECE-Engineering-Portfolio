@@ -68,7 +68,7 @@ Each phase contains five independent projects. Start a new phase only on explici
 37. [Digital-Modulation-Simulator](https://github.com/CircuitSage25/Digital-Modulation-Simulator) — Compare phase offset sensitivity.
 38. [OFDM-Communication-System](https://github.com/CircuitSage25/OFDM-Communication-System) — Evaluate pilot-based channel estimation.
 39. [Error-Correction-Coding-Lab](https://github.com/CircuitSage25/Error-Correction-Coding-Lab) — Compare soft and hard decisions.
-40. `Information-Theory-Toolkit` — Locally verified. Publication awaits repository creation.
+40. [Information-Theory-Toolkit](https://github.com/CircuitSage25/Information-Theory-Toolkit) — Measure framing and codebook overhead.
 
 ## Day 9 · Digital signal processing
 
