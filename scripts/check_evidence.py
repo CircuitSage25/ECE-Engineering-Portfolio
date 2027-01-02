@@ -22,6 +22,11 @@ def projects():
         if set(rows) != {str(i) for i in range(start, start + 5)}:
             raise ValueError(filename + " has incorrect project numbers")
         combined.update({int(k): row for k, row in rows.items()})
+    # Only include projects with a public revision and an Actions run.
+    rows = json.loads((GALLERY / "communications.json").read_text())
+    if set(rows) not in ({str(i) for i in range(36, end)} for end in (40, 41)):
+        raise ValueError("Unexpected communications project numbers")
+    combined.update({int(k): row for k, row in rows.items()})
     return combined
 
 
@@ -56,6 +61,22 @@ def check(item, base, fetch):
     if not separator or "## Simulation Results (Required)" not in required:
         raise ValueError(f"Missing simulation sections in {name}")
     required = required.split("## Simulation Results (Required)", 1)[1]
+    if 36 <= number <= 40:
+        page = (ROOT / "COMMUNICATION_SYSTEMS_RESULTS.md").read_text()
+        section = page.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
+        for file, target, part in (
+            ("expected.png", f"{number}.png", required),
+            ("observed.png", f"observed/{number}.png", observed),
+        ):
+            if f"](results/{file})" not in part or result(file) != (GALLERY / target).read_bytes():
+                raise ValueError(f"Plot differs in {name}/{file}")
+        summary = result("summary.txt").decode().strip()
+        if not summary or summary not in section or summary not in observed:
+            raise ValueError(f"Simulation log differs in {name}")
+        count = len(result("measurements.csv").splitlines()) - 1
+        if count != (51, 30, 25, 8, 20)[number - 36]:
+            raise ValueError(f"Incorrect number of measurements in {name}")
+        return f"PASS {number} {name} {revision[:7]} | reference, simulation and {count} measurements"
     if 26 <= number <= 35:
         filename = "EMBEDDED_SYSTEMS_RESULTS.md" if number >= 31 else "ARCHITECTURE_AND_FPGA_RESULTS.md"
         page = (ROOT / filename).read_text()

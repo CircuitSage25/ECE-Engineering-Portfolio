@@ -85,6 +85,14 @@ TOPICS = {
         "8085 assembly-language microprocessor computer-architecture instruction-set emulation",
     "8051-Microcontroller-Lab":
         "8051 mcs51 microcontroller embedded-c sdcc ucsim timers interrupts uart gpio",
+    "Analog-Communication-Lab":
+        "analog-communication amplitude-modulation frequency-modulation phase-modulation demodulation spectrum-analysis scipy python",
+    "Digital-Modulation-Simulator":
+        "digital-communications modulation bpsk qpsk qam awgn bit-error-rate constellation-diagram python",
+    "OFDM-Communication-System":
+        "ofdm digital-communications fft ifft cyclic-prefix multipath equalization awgn bit-error-rate python",
+    "Error-Correction-Coding-Lab":
+        "error-correction channel-coding hamming-code crc convolutional-codes viterbi-algorithm digital-communications python",
 }
 
 

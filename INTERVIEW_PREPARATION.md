@@ -61,3 +61,11 @@ For future work, bring an actual artifact such as a timing report, BER plot or i
 **What does carry mean after unsigned subtraction?** It indicates a borrow. Try 00H minus 01H and observe the FFH result.
 
 **Why measure the interrupt spacing separately?** Timer overflow and a write inside the handler occur at different points. Instruction completion can change interrupt dispatch latency.
+
+## Communication systems
+
+**Why does a longer prefix stop improving the OFDM result?** The last echo arrives eight samples late. Once the cyclic prefix spans that delay, increasing its length reduces the useful fraction of the frame. [Compare the prefix sweep](COMMUNICATION_SYSTEMS_RESULTS.md#project-38).
+
+**Why do coherent QPSK and BPSK have the same BER in AWGN?** QPSK splits two independent bits across orthogonal coordinates. At equal energy per bit each has the same decision distance and noise variance as BPSK.
+
+**Can a CRC miss a burst?** A degree-eight generator detects all bursts of span eight or less. An error equal to the generator has zero remainder and spans nine bits. [See the injected faults](COMMUNICATION_SYSTEMS_RESULTS.md#project-39).

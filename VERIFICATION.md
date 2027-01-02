@@ -1,6 +1,6 @@
 # Verification record
 
-[Embedded systems](EMBEDDED_SYSTEMS_RESULTS.md) · [Architecture, FPGA and firmware](ARCHITECTURE_AND_FPGA_RESULTS.md) · [VLSI and architecture](VLSI_AND_ARCHITECTURE_RESULTS.md) · [Verification and CMOS](VERIFICATION_AND_CMOS_RESULTS.md) · [Digital logic](DIGITAL_LOGIC_RESULTS.md) · [RTL and protocols](RTL_PROTOCOL_RESULTS.md) · [SystemVerilog](SYSTEMVERILOG_RESULTS.md) · [Tools](TOOLS_AND_SETUP.md)
+[Communication systems](COMMUNICATION_SYSTEMS_RESULTS.md) · [Embedded systems](EMBEDDED_SYSTEMS_RESULTS.md) · [Architecture, FPGA and firmware](ARCHITECTURE_AND_FPGA_RESULTS.md) · [VLSI and architecture](VLSI_AND_ARCHITECTURE_RESULTS.md) · [Verification and CMOS](VERIFICATION_AND_CMOS_RESULTS.md) · [Digital logic](DIGITAL_LOGIC_RESULTS.md) · [RTL and protocols](RTL_PROTOCOL_RESULTS.md) · [SystemVerilog](SYSTEMVERILOG_RESULTS.md) · [Tools](TOOLS_AND_SETUP.md)
 
 Each row links to the tested commit, its simulation summary and the workflow that ran on that commit. Use the revision link to reproduce the exact result.
 
@@ -41,8 +41,14 @@ Each row links to the tested commit, its simulation summary and the workflow tha
 | [33 · IMU-Based-Posture-Monitoring](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring) | [`17e7298`](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/tree/17e7298e37ad2e6f7178661ba5737b5e6575ecb6) | [Simulation](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/results/summary.txt) · [Circuit](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/blob/17e7298e37ad2e6f7178661ba5737b5e6575ecb6/diagram.json) | [Passed](https://github.com/CircuitSage25/IMU-Based-Posture-Monitoring/actions/runs/53091785496) |
 | [34 · 8085-Assembly-Programming-Lab](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab) | [`aec12e4`](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/tree/aec12e41f33cd711e4d2dfb4f948e052f0be5539) | [Simulation](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/blob/aec12e41f33cd711e4d2dfb4f948e052f0be5539/results/summary.txt) | [Passed](https://github.com/CircuitSage25/8085-Assembly-Programming-Lab/actions/runs/53091796106) |
 | [35 · 8051-Microcontroller-Lab](https://github.com/CircuitSage25/8051-Microcontroller-Lab) | [`b82ab02`](https://github.com/CircuitSage25/8051-Microcontroller-Lab/tree/b82ab02be5bfab322fa3860bf6b7f597de0fdb76) | [Simulation](https://github.com/CircuitSage25/8051-Microcontroller-Lab/blob/b82ab02be5bfab322fa3860bf6b7f597de0fdb76/results/summary.txt) | [Passed](https://github.com/CircuitSage25/8051-Microcontroller-Lab/actions/runs/53091806314) |
+| [36 · Analog-Communication-Lab](https://github.com/CircuitSage25/Analog-Communication-Lab) | [`4c2fd7c`](https://github.com/CircuitSage25/Analog-Communication-Lab/tree/4c2fd7c467f8f36548c53b33c0f0a456454ca05c) | [Simulation](https://github.com/CircuitSage25/Analog-Communication-Lab/blob/4c2fd7c467f8f36548c53b33c0f0a456454ca05c/results/summary.txt) | [Passed](https://github.com/CircuitSage25/Analog-Communication-Lab/actions/runs/53255326033) |
+| [37 · Digital-Modulation-Simulator](https://github.com/CircuitSage25/Digital-Modulation-Simulator) | [`16a82f4`](https://github.com/CircuitSage25/Digital-Modulation-Simulator/tree/16a82f4610c6577f44ccebca41df0c3401b2ddfe) | [Simulation](https://github.com/CircuitSage25/Digital-Modulation-Simulator/blob/16a82f4610c6577f44ccebca41df0c3401b2ddfe/results/summary.txt) | [Passed](https://github.com/CircuitSage25/Digital-Modulation-Simulator/actions/runs/53255340069) |
+| [38 · OFDM-Communication-System](https://github.com/CircuitSage25/OFDM-Communication-System) | [`b82b0c5`](https://github.com/CircuitSage25/OFDM-Communication-System/tree/b82b0c5826d8f537b5596b02b28c5d5dee01dc95) | [Simulation](https://github.com/CircuitSage25/OFDM-Communication-System/blob/b82b0c5826d8f537b5596b02b28c5d5dee01dc95/results/summary.txt) | [Passed](https://github.com/CircuitSage25/OFDM-Communication-System/actions/runs/53255349918) |
+| [39 · Error-Correction-Coding-Lab](https://github.com/CircuitSage25/Error-Correction-Coding-Lab) | [`e9d2ff0`](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/tree/e9d2ff0ac2095a23cfe98448be986b98c0d6e0e0) | [Simulation](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/blob/e9d2ff0ac2095a23cfe98448be986b98c0d6e0e0/results/summary.txt) | [Passed](https://github.com/CircuitSage25/Error-Correction-Coding-Lab/actions/runs/53255360208) |
 
 ## What the checks establish
+
+- The communication simulations check AM, FM and PM spectra, 30 BER comparisons against AWGN theory, prefix protection in a two-path OFDM link and coding limits under injected errors. GNU Octave independently checks OFDM. The information theory toolkit passed locally and awaits publication. The table lists only public revisions.
 
 - The embedded labs check FreeRTOS scheduling, sensor and IMU firmware, shared 8080/8085 instructions and 8051 peripherals. The expanded checks include queue reuse, a full bidirectional ADC sweep, IMU calibration restarts, unsigned sort boundaries and 8051 register readback. All five tests detect an injected fault. Wokwi CLI validates two diagrams. simavr runs the Uno binaries and µCsim runs the 8051 firmware.
 
@@ -57,9 +63,9 @@ Each row links to the tested commit, its simulation summary and the workflow tha
 - The five SystemVerilog labs use Verilator 5.054 from the pinned Python package. Nine negative tests require the intended diagnostic. The ALU lab checks exact seed replay. The FIFO lab compares 20 cross bins against independent counters.
 - The first twenty projects include generic synthesis reports where applicable. The decoder, RAM and saturating adder also passed Icarus simulations of their synthesized logic. The reports do not establish board operation, timing closure, metastability tolerance or formal correctness.
 
-## Reading the waveforms
+## Reading the plots and waveforms
 
-**Simulation Results (Required)** states the expected behavior and preserves the original annotated simulation output. **Simulation Results (Observed)** shows the same test in GTKWave 3.3.121 or ngspice 44.2. For projects 26–35 the reference plots come from independent expected behavior and the observed views come from simulator traces. The testbench checks establish whether the design passed.
+**Simulation Results (Required)** states the expected behavior and preserves the original annotated simulation output. **Simulation Results (Observed)** shows the same test in GTKWave 3.3.121 or ngspice 44.2. For projects 26–35 the reference plots come from independent expected behavior and the observed views come from simulator traces. The testbench checks establish whether the design passed. For projects 36–39 the required plots come from theory and the observed plots come from numerical experiments.
 
 For the first twenty designs, at the 21 saved digital markers, all 210 displayed signal values matched the corresponding VCD values. This comparison covers the selected instants. For full test counts, follow the simulation logs above.
 
@@ -72,6 +78,6 @@ python3 scripts/check.py
 python3 scripts/check_evidence.py --fetch
 ```
 
-The [evidence checker](scripts/check_evidence.py) downloads the pinned Git objects into temporary directories. It compares all 78 images (37 annotated or reference waveforms, 36 GTKWave captures, two ngspice captures, one GDS layout view and two Arduino circuit diagrams) byte for byte with their sources and checks the result logs. It reads files without executing downloaded code. Omit `--fetch` if the repositories already sit beside this checkout and contain the pinned commits.
+The [evidence checker](scripts/check_evidence.py) downloads the pinned Git objects into temporary directories. It compares all 86 images (four theoretical plots, four measured plots, 37 annotated or reference waveforms, 36 GTKWave captures, two ngspice captures, one GDS layout view and two Arduino circuit diagrams) byte for byte with their sources and checks the result logs. It reads files without executing downloaded code. Omit `--fetch` if the repositories already sit beside this checkout and contain the pinned commits.
 
 For a new simulation, open a project revision above and follow its installation instructions. Run `make verify` from that checkout. For the ten Verilog designs, `build/comparison.txt` records the checked interval. For the SystemVerilog labs, `make synth` is a separate hardware-only step.

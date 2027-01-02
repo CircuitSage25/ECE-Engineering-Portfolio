@@ -66,7 +66,7 @@ for number, item in projects().items():
     assert f"{url}/tree/{sha}" in record
     for file in (["summary"] if number in (19, 21, 22, 23) or number >= 30 else ["summary", "synthesis"]):
         assert f"{url}/blob/{sha}/results/{file}.txt" in record
-print("PASS verification record matches all 35 published revisions")
+print(f"PASS verification record matches all {len(projects())} published revisions")
 
 for filename in ["DIGITAL_LOGIC_RESULTS.md", "RTL_PROTOCOL_RESULTS.md", "SYSTEMVERILOG_RESULTS.md"]:
     report = Path(filename).read_text()
@@ -131,3 +131,22 @@ for number in range(31, 36):
         assert f"(evidence/wiring/{number}.png)" in section
         assert f'{url}/blob/{item["commit"]}/diagram.json' in section
 print("PASS five embedded projects with ten waveforms, five negative controls and two wiring diagrams")
+
+communications = Path("COMMUNICATION_SYSTEMS_RESULTS.md").read_text()
+for number in range(36, 41):
+    entry = projects().get(number)
+    row = rows[number - 1]
+    if entry is None:
+        assert row[11].strip() == "BLOCKED" and not row[10].strip().startswith("https://")
+        continue
+    section = communications.split(f'<a name="project-{number}"></a>')[1].split('<a name=')[0]
+    reference, observed = section.split("### Simulation Results (Observed)")
+    assert "### Simulation Results (Required)" in reference
+    assert f"(evidence/{number}.png)" in reference
+    assert f"(evidence/observed/{number}.png)" in observed
+    url = row[10].strip()
+    assert f'{url}/tree/{entry["commit"]}' in section
+    assert f'{url}/blob/{entry["commit"]}/results/measurements.csv' in section
+    assert f'{url}/actions/runs/{entry["run"]}' in section
+    assert "PASS " in observed
+print("PASS communications plots, data links and publication states")

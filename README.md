@@ -2,9 +2,15 @@
 
 **Lawish Bhatia** · B.Tech ECE, IIIT Una · [CircuitSage25](https://github.com/CircuitSage25)
 
-Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPGA · Embedded C
+Verilog RTL · SystemVerilog and UVM · CMOS · Physical design · RISC-V · FPGA · Embedded C · Communications
 
 [**Verification record**](VERIFICATION.md) · [SystemVerilog results](SYSTEMVERILOG_RESULTS.md) · [RTL and protocol results](RTL_PROTOCOL_RESULTS.md) · [Digital logic results](DIGITAL_LOGIC_RESULTS.md) · [Project tracker](PROJECT_TRACKER.md) · [Roadmap](PORTFOLIO_ROADMAP.md) · [Toolchain](TOOLS_AND_SETUP.md)
+
+## Communication systems
+
+[Compare theoretical predictions with simulated spectra and bit error rates](COMMUNICATION_SYSTEMS_RESULTS.md). In the two-path OFDM link, an eight-sample cyclic prefix cut the error rate from 3.98% to 1.75% at 12 dB. A longer prefix used more airtime without lowering the error count.
+
+[Analog modulation](https://github.com/CircuitSage25/Analog-Communication-Lab) · [Digital modulation](https://github.com/CircuitSage25/Digital-Modulation-Simulator) · [OFDM](https://github.com/CircuitSage25/OFDM-Communication-System) · [Error correction](https://github.com/CircuitSage25/Error-Correction-Coding-Lab)
 
 ## Embedded systems and microcontrollers
 
